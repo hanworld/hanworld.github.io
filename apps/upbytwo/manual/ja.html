@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png">
+    <title>UpByTwo 使い方 - Willee Project</title>
+    <meta name="description" content="UpByTwo 使い方 — バドミントン・卓球・バレーボールなどの試合の得点板、ボードゲームやカードゲームのラウンド点数表、サイコロ・コイン・試合時計をひとつにまとめたアプリです。">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/upbytwo/manual/ja.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/manual/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/manual/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/manual/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/upbytwo/manual/zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/upbytwo/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/manual/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="UpByTwo 使い方 - Willee Project">
+    <meta property="og:description" content="UpByTwo 使い方 — バドミントン・卓球・バレーボールなどの試合の得点板、ボードゲームやカードゲームのラウンド点数表、サイコロ・コイン・試合時計をひとつにまとめたアプリです。">
+    <meta property="og:url" content="https://willee.net/apps/upbytwo/manual/ja.html">
+    <meta property="og:image" content="https://willee.net/images/og_image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 40px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.4rem; margin-bottom: 16px; color: #1A365D; border-left: 4px solid #2EC4B6; padding-left: 12px; }
+        section h3 { font-size: 1.1rem; color: #1A365D; margin: 16px 0 8px; }
+        section p { margin-bottom: 12px; color: #64748B; }
+        section ul { padding-left: 20px; margin-bottom: 12px; }
+        section ul ul { margin: 6px 0 0; }
+        section li { margin-bottom: 6px; color: #64748B; font-size: 0.95rem; }
+        section li strong { color: #1A365D; }
+        code { white-space: pre-wrap; }
+
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        .info-table th, .info-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+        .info-table th { color: #1A365D; background: #F0FDFC; white-space: nowrap; }
+        .info-table td { color: #64748B; }
+
+        .share-example { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-family: Consolas, 'Courier New', monospace; color: #1A365D; line-height: 1.7; overflow-x: auto; }
+
+        .contact-box { background: #F0FDFC; border: 1px solid #2EC4B6; border-radius: 8px; padding: 20px; margin-top: 8px; }
+        .contact-box p { margin-bottom: 8px; }
+        .contact-box p:last-child { margin-bottom: 0; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/fonts/pretendard-jp.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/ja/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>UpByTwo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>マニュアル</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html" class="active">日本語</a>
+            <a href="zh.html">简体</a>
+            <a href="zh-Hant.html">繁體</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <div style="display:inline-flex; align-items:center; gap:16px;">
+            <img src="../images/app_icon.webp" alt="UpByTwo" style="width:60px; height:60px; border-radius:14px;">
+            <div style="text-align:left;">
+                <h1>UpByTwo</h1>
+                <p>使い方</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+<section>
+    <div class="container">
+        <h2>アプリについて</h2>
+        <table class="info-table">
+            <tr><th>アプリ名</th><td>UpByTwo</td></tr>
+            <tr><th>バージョン</th><td>1.0.0</td></tr>
+            <tr><th>開発</th><td>Willee Project</td></tr>
+            <tr><th>対応プラットフォーム</th><td>Android</td></tr>
+        </table>
+        <p>バドミントン・卓球・バレーボールなどの試合の得点板、ボードゲームやカードゲームのラウンド点数表、サイコロ・コイン・試合時計をひとつにまとめたアプリです。名前は「up by two」（2点リード）から来ています。</p>
+        <ul>
+            <li>会員登録もログインもありません。試合・点数表・記録は端末の中に保存されます。</li>
+            <li><strong>インターネットがなくても使えます。</strong> インターネットはアプリの下の広告と、利用統計・エラー報告の送信にだけ使います。</li>
+            <li>アプリが権限の許可を求めることはありません。サブスクリプションも、アプリ内課金も、有料のロックもありません。</li>
+            <li>言語は端末の設定に従います。日本語・英語・韓国語・中国語（簡体字・繁体字）に対応し、設定で直接選ぶこともできます。</li>
+            <li>変更するたびに、すぐ端末に保存されます（9章）。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>1. はじめに</h2>
+        <ul>
+            <li>初めて開くと<strong>何の点数をつけますか？</strong>の画面が表示されます。選ぶのは次の三つです。
+                <ul>
+                    <li><strong>試合の得点板</strong>: 種目をタップすると、その種目の試合がすぐ始まります（2・3・4章）。タイルには目標点とセット（ゲーム）の数が表示されます（カスタムを除く）。</li>
+                    <li><strong>ボード・カードゲームの点数表</strong>（何人でも使えるラウンドごとの点数）: 点数表を開きます（5章）。</li>
+                    <li><strong>サイコロ・時計</strong>（サイコロ、コイントス、試合時計）: ツールを開きます（7章）。</li>
+                </ul>
+            </li>
+            <li>この画面は<strong>メニューからいつでも切り替えられます。</strong> 選ぶと二度と表示されず、選ばずに閉じると次回また表示されます。上のバーの<strong>設定</strong>ボタンで設定を開きます（8章）。</li>
+            <li>次からは、アプリを開くと最後に使っていた得点板か点数表が開きます。</li>
+            <li>試合画面の左上の<strong>メニュー</strong>をタップすると、下からメニューが出ます。上のまとまり<strong>試合の得点板</strong>はこの画面でできること、下のまとまり<strong>ほかの画面</strong>はほかの画面へ移る項目です。</li>
+        </ul>
+        <table class="info-table">
+            <tr><th>メニュー</th><th>できること</th></tr>
+            <tr><td>新しい試合</td><td>種目・ルール・チームを選んで新しい試合を始めます（3章）</td></tr>
+            <tr><td>名前・色</td><td>2チームの名前と色を直します</td></tr>
+            <tr><td>試合を終える</td><td>試合を今終えます（4章）</td></tr>
+            <tr><td>ラウンド点数表</td><td>点数表を開きます（5章）</td></tr>
+            <tr><td>テーブルツール</td><td>サイコロ・コイン・時計を開きます（7章）</td></tr>
+            <tr><td>記録</td><td>過去の試合と点数表を見ます（6章）</td></tr>
+            <tr><td>設定・情報</td><td>設定とアプリの情報を開きます（8章）</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>2. 試合の得点板</h2>
+        <ul>
+            <li>画面は二つの半分に分かれています。半分がひとつのチームで、大きな数字が得点です。</li>
+            <li><strong>半分をタップすると、そちらに1点入ります。</strong> 初めて開いたときは<strong>使い方</strong>の案内が一度表示されます（<strong>わかりました</strong>で閉じます）。</li>
+            <li>縦に持つと半分が上下に、横に持つと左右に並びます。端末を回すと画面も回ります。</li>
+        </ul>
+        <h3>タップの数え方</h3>
+        <p>うっかり点が入らないように、アプリがタップを選り分けます。</p>
+        <ul>
+            <li>指を離したときに数えます。押したまま指が大きく動いたときは数えません。</li>
+            <li>指が二本同時に触れているときは、どちらも数えません。ただし、ずっと前から触れていた指（横に持ったときに画面の端に添えた親指など）は、二本目とは数えません。</li>
+            <li>長く押し続けたときは数えません。</li>
+            <li>同じ半分をすぐにもう一度タップしたときは数えません。</li>
+            <li>数えなかったタップでは、点も音もバイブレーションも出ません。</li>
+        </ul>
+        <h3>点数を直す</h3>
+        <p>−1・<strong>元に戻す</strong>・<strong>サーブを直す</strong>ボタンは、縦に持つと二つの半分の間の帯に、横に持つと上の帯にあります。<strong>コートチェンジ</strong>ボタンは縦でも横でも上の帯にあります。</p>
+        <table class="info-table">
+            <tr><th>ボタン</th><th>できること</th></tr>
+            <tr><td>−1</td><td>そのチームの点を1点ひきます。チームの色で表示されます</td></tr>
+            <tr><td><strong>元に戻す</strong></td><td>最後の操作を取り消します。続けて押すとさらに前に戻ります</td></tr>
+            <tr><td><strong>サーブを直す</strong></td><td>サーブする方を直します（サーブが表示される種目のみ）</td></tr>
+            <tr><td><strong>コートチェンジ</strong></td><td>2チームの位置を入れ替えます</td></tr>
+        </table>
+        <ul>
+            <li><strong>サーブ</strong>: ラリーに勝った方がサーブする種目では、サーブする側に「サーブ」の印が出ます。バドミントンでは<strong>右コート</strong>・<strong>左コート</strong>も表示されます。サーブの表示がない種目（チョック、カスタムで「なし」）には<strong>サーブを直す</strong>ボタンもありません。</li>
+            <li>セットの途中でコートチェンジの時間になると、上の帯に<strong>コートチェンジの時間です</strong>のお知らせと<strong>チェンジ</strong>ボタンが出ます。押すとコートを替え、そのままプレーを続けると次の点で消えます。</li>
+            <li>半分の下の小さな行には、終わったセットの点とルール名が表示されます。複数セットの試合では、半分に<strong>取ったセット</strong>も表示されます。</li>
+            <li>目標点のない試合（カスタム）には、上の帯に<strong>次のセット</strong>ボタンがあり、押すとセットを進めます。</li>
+        </ul>
+        <h3>画面をオンのままにする</h3>
+        <ul>
+            <li><strong>試合中は画面をオンのままにする</strong>（設定、最初からオン）をオンにしておくと、試合画面とメニューを開いている間は画面が消えません。最後にタップしてから30分でオフになります。</li>
+            <li>設定画面など別の画面に移ると、画面のオン維持は解除されます。</li>
+        </ul>
+        <h3>小さな時計</h3>
+        <p>試合時計が動いている間（7章）は、上の帯に小さな時計が表示されます。タップすると時計の画面が開きます。終わった時計も、一度見るまで残ります。</p>
+        <h3>試合を続ける</h3>
+        <p>最後に点を変えてから12時間以上たった試合が残っていると、アプリを開いたときに<strong>この試合を続けますか？</strong>が表示されます。<strong>続ける</strong>か<strong>新しい試合</strong>を選びます。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>3. 新しい試合: 種目とルール</h2>
+        <p>メニュー → <strong>新しい試合</strong>で選びます。上の<strong>開始</strong>を押すと始まります。</p>
+        <h3>種目</h3>
+        <p><strong>種目</strong>のチップから選びます。種目を選ぶと、その種目の値が入ります。</p>
+        <table class="info-table">
+            <tr><th>種目</th><th>最初の値</th></tr>
+            <tr><td>バドミントン 21点制</td><td>21点、20-20から2点差（上限30点）、3ゲーム</td></tr>
+            <tr><td>バドミントン 15点制</td><td>15点制（3×15）、14-14から2点差（上限21点）、3ゲーム</td></tr>
+            <tr><td>卓球</td><td>11点、10-10から2点差、5ゲーム（1・3・5・7から選択）</td></tr>
+            <tr><td>バレーボール</td><td>25点、最終セット15点、2点差、5セット</td></tr>
+            <tr><td>ビーチバレー</td><td>21点、最終セット15点、2点差、3セット</td></tr>
+            <tr><td>チョック（足球）</td><td>15点、2点差（上限19点）、3セット</td></tr>
+            <tr><td>ピックルボール（ラリー得点）</td><td>11点、2点差、1ゲーム（1・3・5・7から選択）</td></tr>
+            <tr><td>カスタム</td><td>すべての値を自分で選びます</td></tr>
+        </table>
+        <h3>値を変える</h3>
+        <p>種目の下の値を変えられます。</p>
+        <table class="info-table">
+            <tr><th>項目</th><th>できること</th></tr>
+            <tr><td>セットの目標点</td><td>1セット（ゲーム）に勝つ点。カスタムでは<strong>目標なし</strong>も選べます</td></tr>
+            <tr><td>最終セット（ゲーム）の目標点</td><td>最後のセットの目標です。<strong>同じ</strong>なら上と同じです</td></tr>
+            <tr><td>2点差で勝ち</td><td>オンにすると、目標に届いたあとも2点差がつくまで勝てません</td></tr>
+            <tr><td>上限点</td><td>この点に届くと2点差がなくても終わります。<strong>なし</strong>も選べます</td></tr>
+            <tr><td>セット（ゲーム）数</td><td>何セット（ゲーム）の試合か。どの種目でも 1・3・5・7 から選べます。カスタムには<strong>制限なし</strong>もあります</td></tr>
+            <tr><td>サーブ表示</td><td><strong>なし</strong>、<strong>ラリーに勝った方がサーブ</strong>、<strong>2点ごとに交代</strong>（カスタムのみ）</td></tr>
+            <tr><td>セットごとにコートチェンジ</td><td>セットが終わるときにコートを替えます（カスタムのみ）</td></tr>
+        </table>
+        <ul>
+            <li>目標を変えて合わなくなった値（上限点、セット中のコートチェンジのお知らせ）は自動でオフになり、<strong>変更に合わせてオフにしたもの</strong>に表示されます。</li>
+            <li><strong>最初の値に戻す</strong>を押すと、その種目の最初の値に戻ります。</li>
+            <li>最後に使った値は種目ごとに覚えています。</li>
+        </ul>
+        <h3>チームと最初のサーブ</h3>
+        <ul>
+            <li><strong>チーム</strong>で2チームの<strong>名前</strong>と<strong>色</strong>を選びます。名前を空にすると<strong>Aチーム</strong>・<strong>Bチーム</strong>です。名前は試合中でも、メニュー → <strong>名前・色</strong>で変えられます。</li>
+            <li>サーブが表示される種目では、<strong>最初のサーブ</strong>を選びます。<strong>コイントス</strong>を押すと、アプリがチームをひとつ選んでくれます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>4. セット・試合の終わりと結果</h2>
+        <ul>
+            <li>セット（ゲーム）が終わると、<strong>第{n}セット終了</strong>（または<strong>第{n}ゲーム終了</strong>）のカードが表示されます。点と<strong>{チーム}の勝ち</strong>が表示され、<strong>元に戻す</strong>と<strong>次のセット</strong>（<strong>次のゲーム</strong>）があります。カードは表示された直後のわずかの間、タップしても反応しません。うっかり閉じないためです。</li>
+            <li>種目によっては、カードでさらに選びます。ビーチバレーはセットごとに<strong>最初のサーブ</strong>と<strong>コートチェンジ</strong>を、ピックルボールは<strong>最初のサーブ</strong>を選びます。バレーボールとビーチバレーは、最終セットの前にトスで決めたとおりに<strong>最初のサーブ</strong>と<strong>コートチェンジ</strong>を選びます（<strong>最終セットです。トスで決めたとおりに選んでください。</strong>）。</li>
+            <li>コートは多くの種目でセットごとに自動で入れ替わります（種目によって違います）。</li>
+            <li>試合が終わると<strong>試合終了</strong>のカードが表示されます。<strong>元に戻す</strong>か<strong>OK</strong>を押します。<strong>OK</strong>を押すと<strong>試合結果</strong>の画面になります。</li>
+        </ul>
+        <h3>試合結果</h3>
+        <table class="info-table">
+            <tr><th>ボタン</th><th>できること</th></tr>
+            <tr><td>同じチーム・ルールでもう一度</td><td>同じチームとルールで新しい試合を始めます</td></tr>
+            <tr><td>新しい試合</td><td>新しい試合の画面を開きます（3章）</td></tr>
+            <tr><td>共有</td><td>結果を文として共有します</td></tr>
+            <tr><td>元に戻す</td><td>最後の点を取り消して試合に戻ります</td></tr>
+        </table>
+        <ul>
+            <li><strong>共有</strong>は Android の共有画面を開きます。チーム名と点が入った文が作られ、末尾にこのアプリの Google Play のリンクが付きます。どのアプリに送るかはご自身で選び、開発者には届きません。</li>
+            <li>横向きの画面では、ボタンは右の列に並びます。</li>
+        </ul>
+        <h3>途中で終える</h3>
+        <p>メニュー → <strong>試合を終える</strong>を押すと<strong>試合を今終えますか？</strong>が表示されます。取ったセットが多い方が勝ち、同じなら今のセットでリードしている方、それも同じなら引き分けです。<strong>終える</strong>を押すと、結果に<strong>途中終了</strong>と残ります。<strong>元に戻す</strong>で続きに戻れます。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>5. ラウンド点数表</h2>
+        <p>ボードゲームやカードゲームのように、何人かがラウンドごとに点を得るゲームを記録します。人数に制限はありません。メニュー → <strong>ラウンド点数表</strong>、または最初の画面の<strong>ボード・カードゲームの点数表</strong>で開きます。</p>
+        <h3>新しい点数表</h3>
+        <p><strong>新しい点数表</strong>の画面で決めて、<strong>開始</strong>を押します。</p>
+        <table class="info-table">
+            <tr><th>項目</th><th>できること</th></tr>
+            <tr><td>プレイヤー</td><td>名前を入力します（空なら<strong>プレイヤー1</strong>のような番号）。名前の前の色の丸で色を選び、ボタンで<strong>表から外す</strong>ことができます。<strong>プレイヤーを追加</strong>で増やします</td></tr>
+            <tr><td>勝つ方</td><td><strong>高い点数</strong>が勝ちか、<strong>低い点数</strong>が勝ちか</td></tr>
+            <tr><td>終わる条件</td><td><strong>目標点</strong>（誰かがその点に届くと終わり）、<strong>ラウンド数</strong>（決めたラウンドを終えると終わり）、<strong>なし</strong>（手で終えます）</td></tr>
+        </table>
+        <ul>
+            <li>最初は名前のない4人です。前回使った人とルールを覚えています。</li>
+        </ul>
+        <h3>点を入れる</h3>
+        <ul>
+            <li>表は上にプレイヤーのカードが並び、下にラウンドが積み重なります。カードには名前・合計・順位が表示されます。</li>
+            <li>入れるマスはあらかじめ選ばれています。下のテンキーで数字を入れて<strong>次へ</strong>を押すと、次の人に移ります。全員が入れるとラウンドが終わります。</li>
+            <li><strong>プラス・マイナス切り替え</strong>で符号を変え、<strong>1桁消す</strong>で1桁消します。</li>
+            <li>マスをタップすると、そこに移って直せます。終わったラウンドのマスも直せます。</li>
+            <li>今のラウンドに点を1つでも入れると、その行のすぐ下に<strong>ラウンド3を終了</strong>（今のラウンドの番号）のボタンが出ます。空のマスがあっても今のラウンドを終えます（<strong>空欄は0点</strong>）。</li>
+            <li>合計はすべてのラウンドで数えます。終わる条件は終えたラウンドだけを見ます。</li>
+            <li>同じ点は同じ順位になり、<strong>同点で勝ち</strong>になります（例: 同点1位）。</li>
+            <li>上の帯の<strong>プレイヤーを追加</strong>ボタン、またはメニューの<strong>プレイヤーを追加</strong>で人を増やせます。</li>
+        </ul>
+        <h3>プレイヤーの窓</h3>
+        <p>プレイヤーのカードをタップすると窓が開きます。</p>
+        <ul>
+            <li><strong>名前</strong>と<strong>色</strong>を直します。</li>
+            <li><strong>離脱</strong>をオンにすると、<strong>点数は残して、順位からだけ外します。</strong> 終わる条件からも外れます。オフにすると戻ります。</li>
+            <li><strong>表から外す</strong>は、まだ点がない人だけ、点数表が終わる前だけ使えます。</li>
+            <li><strong>完了</strong>で閉じます。</li>
+        </ul>
+        <h3>終わりと結果</h3>
+        <ul>
+            <li>終わる条件に届くと<strong>ゲーム終了</strong>のカードが表示されます。勝った人（同点なら<strong>同点で勝ち</strong>）が表示され、<strong>修正</strong>と<strong>OK</strong>があります。<strong>修正</strong>を押すと表に戻ってマスを直せ、<strong>OK</strong>を押すと<strong>ゲーム結果</strong>の画面になります。</li>
+            <li>手で終えるには、メニュー → <strong>点数表を終える</strong>を押します。<strong>点数表を今終えますか？</strong>で<strong>終える</strong>を押すと、今の合計で順位を決めます。</li>
+        </ul>
+        <table class="info-table">
+            <tr><th>結果画面のボタン</th><th>できること</th></tr>
+            <tr><td>同じメンバーで新しいゲーム</td><td>同じ人とルールで新しい点数表を開きます</td></tr>
+            <tr><td>新しい点数表</td><td>新しい点数表の画面を開きます</td></tr>
+            <tr><td>共有</td><td>結果を文として共有します（名前と点が入ります）</td></tr>
+            <tr><td>元に戻す</td><td>終えた点数表を開き直して表に戻ります。入れたマスはそのままです</td></tr>
+        </table>
+        <ul>
+            <li><strong>点数表では画面をオンのままにする</strong>（設定、最初はオフ）をオンにすると、点数表の画面がつけたままになります。</li>
+            <li>メニューから<strong>試合の得点板</strong>に戻れます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>6. 記録</h2>
+        <p>メニュー → <strong>記録</strong>に、試合と点数表が残ります。試合は最初の点から、点数表は最初のマスを入れたときから残ります。記録の件数に上限はありません。</p>
+        <ul>
+            <li>一覧は<strong>今日</strong>・<strong>昨日</strong>・日付ごとにまとまります。試合は両チームの名前と取ったセット数（1セットの試合は点）、種目とセットの点、時刻が表示され、勝った側にカップが付きます。点数表はラウンド数と一人ずつの合計が順位の順に表示され、1位にカップが付きます（5人からは3人と<strong>+N</strong>）。続けている途中のものには<strong>進行中</strong>が付きます。まだないときは<strong>まだ記録がありません。</strong>と表示されます。</li>
+            <li>行をタップすると詳細の画面が開きます。結果とゲーム（セット）ごとの点の表（試合。勝った側の点は太字で、かかった時間も表示されます）、順位とラウンドの表（点数表）、ルールが表示されます。
+                <ul>
+                    <li>上のバーの<strong>共有</strong>で結果を文として共有し、<strong>削除</strong>で記録を削除します。</li>
+                    <li><strong>進行中</strong>の記録は<strong>続ける</strong>で続きから始められます。</li>
+                    <li>このバージョンのアプリで開けない記録は<strong>このバージョンでは開けない記録</strong>と表示されます。</li>
+                </ul>
+            </li>
+            <li>一覧からも削除できます。上のバーの<strong>削除</strong>を押すか、記録を長押しすると選択の画面になります。削除する記録をタップするか、いちばん上の<strong>すべて選択</strong>ですべて選んでから<strong>削除</strong>を押します。複数の記録をすべて削除するときだけ<strong>記録をすべて削除しますか？</strong>が表示されます。<strong>閉じる</strong>（X）や戻る操作で、削除せずに一覧に戻ります。</li>
+            <li>削除すると、<strong>削除しました。</strong>（複数なら<strong>3件を削除しました。</strong>のように件数）と<strong>元に戻す</strong>がしばらく表示されます。そのとき<strong>元に戻す</strong>を押すと、削除した記録が戻ります。押さなければ一覧から消え、端末には7日間残ってから、そのあとアプリを開いたときに完全に消えます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>7. テーブルツール</h2>
+        <p>メニュー → <strong>テーブルツール</strong>、または最初の画面の<strong>サイコロ・時計</strong>で開きます。上のタブ<strong>サイコロ</strong>・<strong>コイン</strong>・<strong>時計</strong>で切り替えます。メニューから開くと、最後に見たツールが開きます。</p>
+        <h3>サイコロ</h3>
+        <ul>
+            <li><strong>個数</strong>は1〜6個、<strong>面の数</strong>はd4・d6・d8・d10・d12・d20から選びます（最初はd6を2個）。</li>
+            <li>大きな部分をタップするか（<strong>タップで振る</strong>）、<strong>振る</strong>を押すと振ります。サイコロごとの目と<strong>合計</strong>が表示されます。</li>
+            <li><strong>履歴</strong>に直近20回が残ります。<strong>履歴を消去</strong>で空にします。</li>
+        </ul>
+        <h3>コイン</h3>
+        <ul>
+            <li>大きな部分をタップするか（<strong>タップで投げる</strong>）、<strong>コイントス</strong>を押すと投げます。<strong>表</strong>か<strong>裏</strong>が出ます。</li>
+            <li><strong>履歴</strong>に直近20回の表裏と<strong>表 N · 裏 M</strong>が表示されます。<strong>履歴を消去</strong>で空にします。</li>
+        </ul>
+        <h3>時計</h3>
+        <p>試合の時間を計る時計です。</p>
+        <ul>
+            <li><strong>カウントダウン</strong>と<strong>ストップウォッチ</strong>から選びます。始めたあとは変えられず、<strong>リセット</strong>を押してから変えます。</li>
+            <li>カウントダウンは<strong>時間</strong>を選びます（30秒から20分まで8種類）。下の −1:00、−0:10、+0:10、+1:00 でさらに調整します（5秒から99分59秒まで）。</li>
+            <li><strong>スタート</strong>で始まり、<strong>一時停止</strong>と<strong>再開</strong>で止めたり続けたりし、<strong>リセット</strong>で最初に戻します。</li>
+            <li>0になると<strong>終了</strong>と表示され、ブザーが鳴って端末が振動します（設定の<strong>効果音</strong>・<strong>バイブレーション</strong>がオンのとき）。<strong>ブザーが鳴るのは、アプリが画面に出ているときだけです。</strong> アプリがバックグラウンドにあるときは鳴らず、戻ると<strong>{時刻} に終了</strong>でお知らせします。通知やアラームはありません。</li>
+            <li>時計が動いている間は、どの画面でも画面がつけたままになります。0に届くか止めると、すぐに解除されます。</li>
+            <li>時計が動いている間は、試合画面の上の帯に小さな時計が表示されます（2章）。</li>
+        </ul>
+        <h3>エフェクトを減らす</h3>
+        <p>設定の<strong>エフェクトを減らす</strong>をオンにすると、サイコロの揺れとコインの回る動きがなくなります。結果は同じです。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>8. 設定と情報</h2>
+        <p>試合画面のメニュー → <strong>設定・情報</strong>（または最初の画面の<strong>設定</strong>ボタン）で開きます。</p>
+        <h3>サウンドと効果</h3>
+        <table class="info-table">
+            <tr><th>項目</th><th>できること</th></tr>
+            <tr><td>効果音</td><td>得点の音などをオン・オフします</td></tr>
+            <tr><td>バイブレーション</td><td>振動をオン・オフします</td></tr>
+            <tr><td>エフェクトを減らす</td><td>揺れや点滅などの演出を控えめにします</td></tr>
+            <tr><td>試合中は画面をオンのままにする</td><td>試合画面をつけたままにします（2章）</td></tr>
+            <tr><td>点数表では画面をオンのままにする</td><td>点数表の画面をつけたままにします（5章）</td></tr>
+        </table>
+        <h3>一般</h3>
+        <table class="info-table">
+            <tr><th>項目</th><th>できること</th></tr>
+            <tr><td>言語</td><td><strong>端末の言語</strong>（初期設定）に従うか、一覧から選びます（English · 日本語 · 한국어 · 简体中文 · 繁體中文）</td></tr>
+            <tr><td>プライバシー設定</td><td>広告の同意内容を確認・変更します。同意が必要な地域（欧州など）でのみ表示されます</td></tr>
+            <tr><td>このアプリについて</td><td>バージョン、<strong>使い方</strong>（この説明書）、<strong>Google Playで評価する</strong>、<strong>プライバシーポリシー</strong>、<strong>オープンソースライセンス</strong>、<strong>ほかのアプリ</strong>（タップするとストアが開きます）と<strong>すべてのアプリを見る</strong></td></tr>
+        </table>
+        <p>画面はいつも濃紺の背景です。端末のダークモードをオンにすると、少し暗くなります。アプリの中に別のスイッチはありません。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>9. 保存と、新しいスマートフォンへの引き継ぎ</h2>
+        <ul>
+            <li><strong>保存</strong>: 変更するたびに、すぐ端末に保存します。アプリを閉じても、試合と点数表はそのままです。</li>
+            <li><strong>1日1回のコピー</strong>: アプリは保存ファイルのコピーを1日に1つ残します。保存ファイルが壊れたときに記録を元に戻すためにだけ使います。</li>
+            <li><strong>新しいスマートフォンへの引き継ぎ</strong>: サーバーもアカウントもないので、エクスポートとインポートはありません。Google バックアップ（Android の自動バックアップ）がオンなら、設定と試合・点数表・記録も一緒にバックアップされ、新しい端末で同じ Google アカウントでログインしてアプリをインストールすると戻ります。1日1回のコピーはバックアップに含まれません。不要な場合は Android の設定のバックアップのメニューでオフにできます。</li>
+            <li>アプリを削除すると、端末のデータも消えます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>10. よくある質問</h2>
+        <p><strong>タップしたのに点が入りません。</strong> 指を離したときに数えます。長く押したり、指が滑ったり、直前にタップした半分をすぐにもう一度タップしたりすると数えません。短く一回タップしてください。</p>
+        <p><strong>点が間違って入りました。</strong> −1ボタンでそのチームの点をひくか、<strong>元に戻す</strong>で最後の操作を取り消します。</p>
+        <p><strong>サーブの表示が違います。</strong> <strong>サーブを直す</strong>を押すと、サーブする方が変わります。</p>
+        <p><strong>コートチェンジの時間を知らせてくれますか？</strong> 種目ごとにルールに合った時点で<strong>コートチェンジの時間です</strong>が表示され、セットが終わるとコートは自動で替わります。自分で替えるときは<strong>コートチェンジ</strong>を押します。</p>
+        <p><strong>種目が見つかりません。</strong> <strong>カスタム</strong>で、目標点・2点差・セット数・サーブを自分で決めてください。</p>
+        <p><strong>終わった試合を戻せますか？</strong> 試合結果の画面の<strong>元に戻す</strong>で最後の点を取り消し、続けられます。</p>
+        <p><strong>試合を削除してしまいました。</strong> 削除した直後なら<strong>元に戻す</strong>を押してください（6章）。</p>
+        <p><strong>点数表に人を増やしたいです。</strong> 点数表の上の帯のボタン、またはメニューの<strong>プレイヤーを追加</strong>を使います。点のない人は<strong>表から外す</strong>こともできます。</p>
+        <p><strong>画面が消えている間も時計は合いますか？</strong> はい。アプリが画面にない間に過ぎた時間も数えます。ただし、ブザーが鳴るのはアプリが前面にあるときだけです。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>11. 広告とプライバシー</h2>
+        <ul>
+            <li>アプリのいちばん下にバナー広告が1つあります。これが唯一の広告です。キーボードが開いているときは広告の帯は隠れます。</li>
+            <li>同意が必要な地域（欧州など）では、初めて開いたときに広告の同意の画面が表示され、あとから設定の<strong>プライバシー設定</strong>で変えられます。</li>
+            <li>アプリ内課金はありません。試合・点数表の名前と点数が開発者に送られることはありません。</li>
+            <li>詳しくは<a href="../privacy/ja.html">プライバシーポリシー</a>をご覧ください。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>12. お問い合わせ</h2>
+        <div class="contact-box">
+            <p><a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">事業者登録番号: 157-05-00709 | 通信販売業届出番号: 第2026-華城東灘-1057号</p>
+    <p style="margin-top:8px;"><a href="/ja/">ホーム</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>ブログ</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

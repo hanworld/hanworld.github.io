@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png">
+    <title>UpByTwo 使用說明 - Willee Project</title>
+    <meta name="description" content="UpByTwo 使用說明 — 把羽球、桌球、排球等比賽的計分板，桌遊和紙牌遊戲的逐輪計分表，以及骰子、硬幣和比賽計時器放在同一個應用程式裡。">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/upbytwo/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/manual/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/manual/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/manual/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/upbytwo/manual/zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/upbytwo/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/manual/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="UpByTwo 使用說明 - Willee Project">
+    <meta property="og:description" content="UpByTwo 使用說明 — 把羽球、桌球、排球等比賽的計分板，桌遊和紙牌遊戲的逐輪計分表，以及骰子、硬幣和比賽計時器放在同一個應用程式裡。">
+    <meta property="og:url" content="https://willee.net/apps/upbytwo/manual/zh-Hant.html">
+    <meta property="og:image" content="https://willee.net/images/og_image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 40px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.4rem; margin-bottom: 16px; color: #1A365D; border-left: 4px solid #2EC4B6; padding-left: 12px; }
+        section h3 { font-size: 1.1rem; color: #1A365D; margin: 16px 0 8px; }
+        section p { margin-bottom: 12px; color: #64748B; }
+        section ul { padding-left: 20px; margin-bottom: 12px; }
+        section ul ul { margin: 6px 0 0; }
+        section li { margin-bottom: 6px; color: #64748B; font-size: 0.95rem; }
+        section li strong { color: #1A365D; }
+        code { white-space: pre-wrap; }
+
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        .info-table th, .info-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+        .info-table th { color: #1A365D; background: #F0FDFC; white-space: nowrap; }
+        .info-table td { color: #64748B; }
+
+        .share-example { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-family: Consolas, 'Courier New', monospace; color: #1A365D; line-height: 1.7; overflow-x: auto; }
+
+        .contact-box { background: #F0FDFC; border: 1px solid #2EC4B6; border-radius: 8px; padding: 20px; margin-top: 8px; }
+        .contact-box p { margin-bottom: 8px; }
+        .contact-box p:last-child { margin-bottom: 0; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/zh/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>UpByTwo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>手冊</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html">简体</a>
+            <a href="zh-Hant.html" class="active">繁體</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <div style="display:inline-flex; align-items:center; gap:16px;">
+            <img src="../images/app_icon.webp" alt="UpByTwo" style="width:60px; height:60px; border-radius:14px;">
+            <div style="text-align:left;">
+                <h1>UpByTwo</h1>
+                <p>使用說明</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+<section>
+    <div class="container">
+        <h2>關於應用程式</h2>
+        <table class="info-table">
+            <tr><th>應用程式名稱</th><td>UpByTwo</td></tr>
+            <tr><th>版本</th><td>1.0.0</td></tr>
+            <tr><th>開發</th><td>Willee Project</td></tr>
+            <tr><th>支援平台</th><td>Android</td></tr>
+        </table>
+        <p>把羽球、桌球、排球等比賽的計分板，桌遊和紙牌遊戲的逐輪計分表，以及骰子、硬幣和比賽計時器放在同一個應用程式裡。名字來自「up by two」（領先兩分）。</p>
+        <ul>
+            <li>無需註冊，無需登入。比賽、計分表和紀錄都儲存在裝置內。</li>
+            <li><strong>沒有網路也能使用。</strong> 網路只用於應用程式底部的廣告，以及使用統計和錯誤報告。</li>
+            <li>應用程式不會要求任何權限。沒有訂閱，沒有應用程式內購買，也沒有付費鎖定。</li>
+            <li>語言跟隨裝置設定。支援中文（繁體、簡體）、英文、日文和韓文，也可以在設定中自行選擇。</li>
+            <li>每次變更都會立即儲存到裝置（第 9 節）。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>1. 開始使用</h2>
+        <ul>
+            <li>第一次開啟會出現<strong>要幫什麼計分？</strong>畫面。可選的有三項：
+                <ul>
+                    <li><strong>比賽計分板</strong>：點按一個項目，該項目的比賽立刻開始（第 2、3、4 節）。除自訂外，每個方塊上會顯示目標分和局數。</li>
+                    <li><strong>桌遊·紙牌遊戲計分表</strong>（多人逐輪計分）：開啟計分表（第 5 節）。</li>
+                    <li><strong>骰子·計時器</strong>（骰子、擲硬幣、比賽計時器）：開啟工具（第 7 節）。</li>
+                </ul>
+            </li>
+            <li><strong>隨時可以從選單切換。</strong> 選擇之後這個畫面不會再出現；不選就離開，下次還會出現。頂部列的<strong>設定</strong>按鈕可開啟設定（第 8 節）。</li>
+            <li>之後開啟應用程式，會直接進入上次使用的計分板或計分表。</li>
+            <li>點按比賽畫面左上角的<strong>選單</strong>，選單會從下方升起。上面一組<strong>比賽計分板</strong>是這個畫面能做的事，下面一組<strong>其他頁面</strong>用來前往其他畫面。</li>
+        </ul>
+        <table class="info-table">
+            <tr><th>選單</th><th>作用</th></tr>
+            <tr><td>新比賽</td><td>選擇項目、規則和隊伍，開始一場新比賽（第 3 節）</td></tr>
+            <tr><td>名稱·顏色</td><td>修改兩支隊伍的名稱和顏色</td></tr>
+            <tr><td>結束比賽</td><td>立即結束比賽（第 4 節）</td></tr>
+            <tr><td>逐輪計分表</td><td>開啟計分表（第 5 節）</td></tr>
+            <tr><td>桌面工具</td><td>開啟骰子、硬幣和計時器（第 7 節）</td></tr>
+            <tr><td>紀錄</td><td>查看過去的比賽和計分表（第 6 節）</td></tr>
+            <tr><td>設定·關於</td><td>開啟設定和應用程式資訊（第 8 節）</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>2. 比賽計分板</h2>
+        <ul>
+            <li>螢幕分成兩個半邊。每個半邊是一支隊伍，大數字就是得分。</li>
+            <li><strong>點按半邊螢幕，該方加1分。</strong> 第一次開啟時會出現一次<strong>使用方式</strong>提示（用<strong>知道了</strong>關閉）。</li>
+            <li>直著拿時兩個半邊上下排列，橫著拿時左右排列。轉動手機，畫面也會跟著轉。</li>
+        </ul>
+        <h3>點按如何計數</h3>
+        <p>應用程式會過濾點按，避免不小心加分。</p>
+        <ul>
+            <li>抬起手指時才計數。按住時手指移動較大則不計。</li>
+            <li>兩根手指同時觸碰時，兩次都不計。不過，早就放在螢幕上的手指（例如橫握手機時搭在邊緣的拇指）不算第二根手指。</li>
+            <li>按得太久不計。</li>
+            <li>馬上再次點按同一個半邊不計。</li>
+            <li>沒有計數的點按，不加分，也沒有聲音和震動。</li>
+        </ul>
+        <h3>修改分數</h3>
+        <p>−1、<strong>復原</strong>、<strong>更正發球方</strong>按鈕：直著拿時在兩個半邊之間的列上，橫著拿時在頂部列。<strong>交換場地</strong>按鈕無論直拿橫拿都在頂部列。</p>
+        <table class="info-table">
+            <tr><th>按鈕</th><th>作用</th></tr>
+            <tr><td>−1</td><td>替該方減 1 分，依隊伍顏色顯示</td></tr>
+            <tr><td><strong>復原</strong></td><td>取消上一步操作，連續點按可繼續往前退</td></tr>
+            <tr><td><strong>更正發球方</strong></td><td>更正發球的一方（僅在顯示發球的項目中）</td></tr>
+            <tr><td><strong>交換場地</strong></td><td>交換兩支隊伍的位置</td></tr>
+        </table>
+        <ul>
+            <li><strong>發球</strong>：在「贏得該球的一方發球」的項目中，發球一方會顯示「發球」標記。羽球還會顯示<strong>右發球區</strong>或<strong>左發球區</strong>。不顯示發球的項目（足排球，或自訂中選了「無」）也沒有<strong>更正發球方</strong>按鈕。</li>
+            <li>局中到了該交換場地的時候，頂部列會出現<strong>該交換場地了</strong>的提醒和<strong>交換</strong>按鈕。點按即交換場地；繼續比賽的話，到下一分時就會消失。</li>
+            <li>半邊下方的小列顯示已結束各局的比分和規則名稱。多局的比賽，半邊上還會顯示<strong>贏得局數</strong>。</li>
+            <li>沒有目標分的比賽（自訂）頂部列有<strong>下一局</strong>按鈕，點按即進入下一局。</li>
+        </ul>
+        <h3>保持螢幕開啟</h3>
+        <ul>
+            <li>開啟<strong>比賽時保持螢幕開啟</strong>（設定中，一開始就是開啟的）後，查看比賽畫面和選單時螢幕不會熄滅。最後一次點按 30 分鐘後關閉。</li>
+            <li>進入設定等其他畫面後，保持開啟會解除。</li>
+        </ul>
+        <h3>小計時器</h3>
+        <p>比賽計時器運作期間（第 7 節），頂部列會顯示一個小計時器。點按可開啟計時器畫面。已結束的計時器在您看過一次之前也會保留。</p>
+        <h3>繼續比賽</h3>
+        <p>如果有一場比賽距上次改分已超過 12 小時，開啟應用程式時會出現<strong>要繼續這場比賽嗎？</strong>請選擇<strong>繼續</strong>或<strong>新比賽</strong>。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>3. 新比賽：項目和規則</h2>
+        <p>從選單 → <strong>新比賽</strong>進入。點按頂部的<strong>開始</strong>即開始。</p>
+        <h3>項目</h3>
+        <p>在<strong>項目</strong>標籤中選擇。選好項目後，會填入該項目的數值。</p>
+        <table class="info-table">
+            <tr><th>項目</th><th>初始值</th></tr>
+            <tr><td>羽球 21分制</td><td>21 分，20:20 起領先 2 分（封頂 30 分），3 局</td></tr>
+            <tr><td>羽球 15分制</td><td>15 分制（3×15），14:14 起領先 2 分（封頂 21 分），3 局</td></tr>
+            <tr><td>桌球（香港、澳門的手機顯示為「乒乓球」）</td><td>11 分，10:10 起領先 2 分，5 局（可選 1、3、5、7）</td></tr>
+            <tr><td>排球</td><td>25 分，決勝局 15 分，領先 2 分，5 局</td></tr>
+            <tr><td>沙灘排球</td><td>21 分，決勝局 15 分，領先 2 分，3 局</td></tr>
+            <tr><td>足排球</td><td>15 分，領先 2 分（封頂 19 分），3 局</td></tr>
+            <tr><td>匹克球（每球得分）</td><td>11 分，領先 2 分，1 局（可選 1、3、5、7）</td></tr>
+            <tr><td>自訂</td><td>所有數值自己選</td></tr>
+        </table>
+        <h3>修改數值</h3>
+        <p>項目下面的數值都可以修改。</p>
+        <table class="info-table">
+            <tr><th>項目</th><th>作用</th></tr>
+            <tr><td>每局目標分</td><td>贏得一局的分數。自訂還可以選<strong>無目標分</strong></td></tr>
+            <tr><td>決勝局目標分</td><td>最後一局的目標。選<strong>相同</strong>就和上面一樣</td></tr>
+            <tr><td>需領先2分</td><td>開啟後，到達目標分之後還要領先 2 分才算贏</td></tr>
+            <tr><td>封頂分</td><td>到達這個分數，即使沒有領先 2 分也結束。也可以選<strong>無</strong></td></tr>
+            <tr><td>局數</td><td>比賽打幾局。所有項目都可選 1、3、5、7 局，自訂還有<strong>不限</strong></td></tr>
+            <tr><td>發球顯示</td><td><strong>無</strong>、<strong>贏得該球的一方發球</strong>或<strong>每2分輪換</strong>（僅自訂）</td></tr>
+            <tr><td>每局交換場地</td><td>每局結束時交換場地（僅自訂）</td></tr>
+        </table>
+        <ul>
+            <li>修改目標後不再適用的數值（封頂分、局中交換場地提醒）會自動關閉，並顯示在<strong>為配合修改而關閉的項目</strong>中。</li>
+            <li>點按<strong>恢復初始值</strong>即回到該項目的初始值。</li>
+            <li>每個項目最後使用的數值都會被記住。</li>
+        </ul>
+        <h3>隊伍和先發球</h3>
+        <ul>
+            <li>在<strong>隊伍</strong>中為兩支隊伍選擇<strong>名稱</strong>和<strong>顏色</strong>。名稱留空則是 <strong>A隊</strong>、<strong>B隊</strong>。比賽中也可以在選單 → <strong>名稱·顏色</strong>裡修改。</li>
+            <li>顯示發球的項目要選擇<strong>先發球</strong>。點按<strong>擲硬幣</strong>，由應用程式替您選出一支隊伍。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>4. 一局和比賽結束，以及結果</h2>
+        <ul>
+            <li>一局結束時，會出現<strong>第{n}局結束</strong>卡片。上面顯示比分和<strong>{隊名}獲勝</strong>，並有<strong>復原</strong>和<strong>下一局</strong>。卡片出現後的一小段時間內點按不會有反應，以免不小心關掉。</li>
+            <li>依項目不同，卡片上還要選擇更多內容。沙灘排球每局要選擇<strong>先發球</strong>和是否<strong>交換場地</strong>，匹克球要選擇<strong>先發球</strong>。排球和沙灘排球在決勝局之前，依擲幣結果選擇<strong>先發球</strong>和<strong>交換場地</strong>（<strong>決勝局。請依擲幣結果選擇。</strong>）。</li>
+            <li>大多數項目在兩局之間會自動交換場地（因項目而異）。</li>
+            <li>比賽結束時會出現<strong>比賽結束</strong>卡片。點按<strong>復原</strong>或<strong>確定</strong>。點按<strong>確定</strong>會進入<strong>比賽結果</strong>畫面。</li>
+        </ul>
+        <h3>比賽結果</h3>
+        <table class="info-table">
+            <tr><th>按鈕</th><th>作用</th></tr>
+            <tr><td>同樣的隊伍和規則再來一場</td><td>用同樣的隊伍和規則開始新比賽</td></tr>
+            <tr><td>新比賽</td><td>開啟新比賽畫面（第 3 節）</td></tr>
+            <tr><td>分享</td><td>把結果以文字分享出去</td></tr>
+            <tr><td>復原</td><td>取消最後一分，回到比賽</td></tr>
+        </table>
+        <ul>
+            <li><strong>分享</strong>會開啟 Android 的分享面板。產生的文字包含隊名和比分，末尾附上本應用程式在 Google Play 的連結。傳送給哪個應用程式由您選擇，不會傳給開發者。</li>
+            <li>橫向螢幕時，按鈕排在右側一列。</li>
+        </ul>
+        <h3>提前結束</h3>
+        <p>選單 → <strong>結束比賽</strong>會出現<strong>現在結束這場比賽？</strong>贏得局數多的一方獲勝；局數相同則目前這局領先的一方獲勝；仍相同則為平手。點按<strong>結束</strong>後，結果中會標為<strong>提前結束</strong>。可以用<strong>復原</strong>繼續比賽。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>5. 逐輪計分表</h2>
+        <p>用來記錄桌遊、紙牌遊戲這類每輪都有人得分的遊戲。人數沒有限制。從選單 → <strong>逐輪計分表</strong>，或第一個畫面的<strong>桌遊·紙牌遊戲計分表</strong>開啟。</p>
+        <h3>新計分表</h3>
+        <p>在<strong>新計分表</strong>畫面中設定，然後點按<strong>開始</strong>。</p>
+        <table class="info-table">
+            <tr><th>項目</th><th>作用</th></tr>
+            <tr><td>玩家</td><td>填寫名字（留空則是<strong>玩家1</strong>這樣的編號）。名字前面的彩色圓點用來選顏色，按鈕可<strong>從表中移除</strong>。<strong>新增玩家</strong>可增加人數</td></tr>
+            <tr><td>獲勝方</td><td><strong>高分</strong>獲勝還是<strong>低分</strong>獲勝</td></tr>
+            <tr><td>結束條件</td><td><strong>目標分</strong>（有人達到該分數就結束）、<strong>輪數</strong>（打完規定的輪數就結束）或<strong>無</strong>（手動結束）</td></tr>
+        </table>
+        <ul>
+            <li>一開始是四位沒有名字的玩家。上次使用的玩家和規則會被記住。</li>
+        </ul>
+        <h3>輸入分數</h3>
+        <ul>
+            <li>表格上方是各位玩家的卡片，下面一輪一輪往下排。玩家卡片上顯示名字、合計和名次。</li>
+            <li>要填的格子已經選好。用下面的數字鍵輸入數字，點按<strong>下一個</strong>就輪到下一位。所有人都輸入後，本輪結束。</li>
+            <li><strong>切換正負號</strong>可改變符號，<strong>刪除一位</strong>可刪掉一位數字。</li>
+            <li>直接點按格子可以移到那裡修改。已經結束的輪的格子也能修改。</li>
+            <li>目前這一輪填入任何一個分數後，那一列正下方會出現<strong>結束第3輪</strong>（目前輪次）按鈕。即使還有空格也會結束目前這一輪（<strong>空格記0分</strong>）。</li>
+            <li>合計依所有輪計算。結束條件只看已結束的輪。</li>
+            <li>分數相同則名次也相同，成為<strong>並列獲勝</strong>（例如並列第 1 名）。</li>
+            <li>用頂部列的<strong>新增玩家</strong>按鈕，或選單中的<strong>新增玩家</strong>可以增加人數。</li>
+        </ul>
+        <h3>玩家視窗</h3>
+        <p>點按玩家卡片會開啟一個視窗。</p>
+        <ul>
+            <li>修改<strong>名稱</strong>和<strong>顏色</strong>。</li>
+            <li>開啟<strong>已退出</strong>後會<strong>保留分數，只從排名中移除。</strong> 也不再計入結束條件。關閉後恢復。</li>
+            <li><strong>從表中移除</strong>只能用於還沒有分數的玩家，並且只能在計分表結束之前使用。</li>
+            <li>用<strong>完成</strong>關閉。</li>
+        </ul>
+        <h3>結束和結果</h3>
+        <ul>
+            <li>達到結束條件時會出現<strong>遊戲結束</strong>卡片。上面顯示獲勝者（分數相同則為<strong>並列獲勝</strong>），並有<strong>修改</strong>和<strong>確定</strong>。點按<strong>修改</strong>回到表格修改格子，點按<strong>確定</strong>進入<strong>遊戲結果</strong>畫面。</li>
+            <li>要手動結束，請點按選單 → <strong>結束計分表</strong>。在<strong>現在結束計分表？</strong>中點按<strong>結束</strong>，就按目前的合計決定排名。</li>
+        </ul>
+        <table class="info-table">
+            <tr><th>結果畫面的按鈕</th><th>作用</th></tr>
+            <tr><td>同樣的玩家再開一局</td><td>用同樣的玩家和規則開啟新計分表</td></tr>
+            <tr><td>新計分表</td><td>開啟新計分表畫面</td></tr>
+            <tr><td>分享</td><td>把結果以文字分享出去（含名字和分數）</td></tr>
+            <tr><td>復原</td><td>重新開啟已結束的計分表，回到表格。已填的格子保持不變</td></tr>
+        </table>
+        <ul>
+            <li>開啟<strong>計分表中保持螢幕開啟</strong>（設定中，一開始是關閉的）後，計分表畫面會保持開啟。</li>
+            <li>可以從選單回到<strong>比賽計分板</strong>。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>6. 紀錄</h2>
+        <p>選單 → <strong>紀錄</strong>裡會保留比賽和計分表。比賽從第一分起、計分表從填入第一個格子起開始保留。紀錄數量沒有上限。</p>
+        <ul>
+            <li>清單按<strong>今天</strong>、<strong>昨天</strong>和日期分組。比賽顯示雙方名稱和贏得的局數（一局制比賽顯示比分）、項目和各局比分以及時間，獲勝一方帶獎盃。計分表顯示輪數和每個人的合計（依名次排列），第一名帶獎盃（五人起只顯示三人和<strong>+N</strong>）。還在進行的顯示<strong>進行中</strong>。還沒有時顯示<strong>還沒有記錄。</strong></li>
+            <li>點按一列會開啟詳情畫面。可以看到結果和各局比分表（比賽，獲勝一方的分數加粗，並顯示所用時間）、名次和各輪表格（計分表）以及規則。
+                <ul>
+                    <li>頂部列的<strong>分享</strong>把結果以文字分享出去，<strong>刪除</strong>則刪除這筆紀錄。</li>
+                    <li><strong>進行中</strong>的紀錄可以用<strong>繼續</strong>接著進行。</li>
+                    <li>此版本應用程式無法開啟的紀錄顯示為<strong>此版本無法開啟的記錄</strong>。</li>
+                </ul>
+            </li>
+            <li>也可以在清單中刪除。點按頂部列的<strong>刪除</strong>或長按一筆紀錄，就會進入選擇畫面。點按要刪除的紀錄，或用最上面的<strong>全選</strong>全部選取，然後點按<strong>刪除</strong>。只有一次刪除全部多筆紀錄時，才會出現<strong>要刪除全部紀錄嗎？</strong>。點按<strong>關閉</strong>（X）或返回，就會不刪除而回到清單。</li>
+            <li>刪除後，<strong>已刪除。</strong>（刪除多筆時顯示筆數，如<strong>已刪除3筆。</strong>）和<strong>復原</strong>會短暫出現。此時點按<strong>復原</strong>，刪除的紀錄就會回來。如果不點，它會從清單中消失，在裝置上保留 7 天，之後在您下次開啟應用程式時被徹底清除。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>7. 桌面工具</h2>
+        <p>從選單 → <strong>桌面工具</strong>，或第一個畫面的<strong>骰子·計時器</strong>開啟。用頂部的標籤<strong>骰子</strong>、<strong>硬幣</strong>、<strong>計時器</strong>切換。從選單開啟時，會開啟上次看的工具。</p>
+        <h3>骰子</h3>
+        <ul>
+            <li><strong>數量</strong>可選 1 到 6 個，<strong>面數</strong>可選 d4、d6、d8、d10、d12、d20（一開始是兩個 d6）。</li>
+            <li>點按大區域（<strong>點按即可擲骰子</strong>）或點按<strong>擲骰子</strong>即可擲出。每個骰子的點數和<strong>合計</strong>都會顯示。</li>
+            <li><strong>最近</strong>保留最近 20 次。用<strong>清除最近記錄</strong>清空。</li>
+        </ul>
+        <h3>硬幣</h3>
+        <ul>
+            <li>點按大區域（<strong>點按即可擲硬幣</strong>）或點按<strong>擲硬幣</strong>即可擲出，結果是<strong>正面</strong>或<strong>反面</strong>。</li>
+            <li><strong>最近</strong>顯示最近 20 次的正反和<strong>正面 N · 反面 M</strong>。用<strong>清除最近記錄</strong>清空。</li>
+        </ul>
+        <h3>計時器</h3>
+        <p>用來計比賽時間的計時器。</p>
+        <ul>
+            <li>在<strong>倒數計時</strong>和<strong>碼錶</strong>中選擇。開始之後不能變更，需先點按<strong>重設</strong>。</li>
+            <li>倒數計時要選<strong>時長</strong>（從 30 秒到 20 分鐘共八種）。可再用下面的 −1:00、−0:10、+0:10、+1:00 微調（範圍從 5 秒到 99 分 59 秒）。</li>
+            <li>點按<strong>開始</strong>啟動，用<strong>暫停</strong>和<strong>繼續</strong>暫停、接著計時，用<strong>重設</strong>回到最初。</li>
+            <li>到 0 時會顯示<strong>時間到</strong>，蜂鳴器響起，裝置震動（設定中的<strong>音效</strong>、<strong>震動</strong>開啟時）。<strong>蜂鳴器只在應用程式顯示在畫面上時才會響。</strong> 應用程式在背景時不會響，回來時會用<strong>已於 {時間} 結束</strong>告訴您。沒有通知，也沒有鬧鐘。</li>
+            <li>計時器運作期間，在任何畫面中螢幕都會保持開啟。到 0 或停止時會立即解除。</li>
+            <li>計時器運作期間，比賽畫面的頂部列會顯示一個小計時器（第 2 節）。</li>
+        </ul>
+        <h3>減少特效</h3>
+        <p>在設定中開啟<strong>減少特效</strong>後，骰子不再晃動，硬幣不再旋轉。結果不受影響。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>8. 設定與關於</h2>
+        <p>從比賽畫面的選單 → <strong>設定·關於</strong>（或第一個畫面的<strong>設定</strong>按鈕）開啟。</p>
+        <h3>聲音與效果</h3>
+        <table class="info-table">
+            <tr><th>項目</th><th>作用</th></tr>
+            <tr><td>音效</td><td>開關得分聲音等音效</td></tr>
+            <tr><td>震動</td><td>開關震動</td></tr>
+            <tr><td>減少特效</td><td>減少晃動、閃爍等特效</td></tr>
+            <tr><td>比賽時保持螢幕開啟</td><td>比賽畫面保持開啟（第 2 節）</td></tr>
+            <tr><td>計分表中保持螢幕開啟</td><td>計分表畫面保持開啟（第 5 節）</td></tr>
+        </table>
+        <h3>一般</h3>
+        <table class="info-table">
+            <tr><th>項目</th><th>作用</th></tr>
+            <tr><td>語言</td><td><strong>跟隨系統</strong>（預設），或從清單中選擇（English · 日本語 · 한국어 · 简体中文 · 繁體中文）</td></tr>
+            <tr><td>隱私權選項</td><td>查看或變更廣告同意設定。僅在需要同意的地區（如歐洲）顯示</td></tr>
+            <tr><td>關於</td><td>版本、<strong>使用說明</strong>（本說明）、<strong>在 Google Play 上評分</strong>、<strong>隱私權政策</strong>、<strong>開放原始碼授權</strong>、<strong>更多應用程式</strong>（點按會開啟應用程式商店）和<strong>查看全部應用程式</strong></td></tr>
+        </table>
+        <p>畫面一律是深藍色底色。開啟裝置的深色模式後會稍微更暗。應用程式內沒有單獨的開關。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>9. 儲存與換新手機</h2>
+        <ul>
+            <li><strong>儲存</strong>：每次變更都會立即儲存到裝置。關閉應用程式後，比賽和計分表依然都在。</li>
+            <li><strong>每日副本</strong>：應用程式每天保留一份儲存檔的副本。它只在儲存檔損壞時用來還原您的紀錄。</li>
+            <li><strong>換新手機</strong>：沒有伺服器和帳號，所以沒有匯出和匯入。如果開啟了 Google 備份（Android 自動備份），設定、比賽、計分表和紀錄也會一同備份。在新裝置上登入同一個 Google 帳戶並安裝應用程式，它們就會還原。每日副本不包含在備份中。如不需要，可在 Android 設定的備份選單中關閉。</li>
+            <li>解除安裝應用程式會同時刪除裝置上的資料。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>10. 常見問題</h2>
+        <p><strong>點按了一下，分數沒有增加。</strong> 抬起手指時才計數。按得太久、手指滑動，或者馬上再點按剛點過的半邊，都不會計數。請短促地點按一下。</p>
+        <p><strong>分數加錯了。</strong> 用 −1 按鈕替該方減分，或用<strong>復原</strong>取消上一步操作。</p>
+        <p><strong>發球標記不對。</strong> 點按<strong>更正發球方</strong>，發球的一方就會改變。</p>
+        <p><strong>會提醒我交換場地嗎？</strong> 各項目會在規則要求的時候顯示<strong>該交換場地了</strong>，一局結束時場地會自動交換。想自己交換時，點按<strong>交換場地</strong>。</p>
+        <p><strong>沒有我要的項目。</strong> 請在<strong>自訂</strong>中自己設定目標分、領先 2 分、局數和發球。</p>
+        <p><strong>能把已結束的比賽找回來嗎？</strong> 在比賽結果畫面點按<strong>復原</strong>，會取消最後一分，然後可以繼續。</p>
+        <p><strong>我把比賽刪掉了。</strong> 如果是剛剛刪的，請點按<strong>復原</strong>（第 6 節）。</p>
+        <p><strong>我想在計分表裡增加玩家。</strong> 用計分表頂部列的按鈕，或選單中的<strong>新增玩家</strong>。還沒有分數的玩家也可以用<strong>從表中移除</strong>去掉。</p>
+        <p><strong>螢幕熄滅期間，計時器也準嗎？</strong> 準。應用程式不在畫面上的這段時間也會計入。只是蜂鳴器只在應用程式位於前景時才會響。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>11. 廣告與隱私權</h2>
+        <ul>
+            <li>應用程式最底部有一條橫幅廣告，這是唯一的廣告。鍵盤開啟時，廣告列會隱藏。</li>
+            <li>在需要同意的地區（如歐洲），首次開啟應用程式時會出現廣告同意視窗，之後可在設定的<strong>隱私權選項</strong>中變更。</li>
+            <li>沒有應用程式內購買。比賽和計分表中的名稱和分數不會傳送給開發者。</li>
+            <li>詳情請參閱<a href="../privacy/zh-Hant.html">隱私權政策</a>。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>12. 聯絡方式</h2>
+        <div class="contact-box">
+            <p><a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">營業執照號: 157-05-00709 | 電商經營許可證號: 第2026-華城東灘-1057號</p>
+    <p style="margin-top:8px;"><a href="/zh/">首頁</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>部落格</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

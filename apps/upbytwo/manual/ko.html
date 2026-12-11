@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png">
+    <title>UpByTwo 사용 설명서 - 윌리 프로젝트</title>
+    <meta name="description" content="UpByTwo 사용 설명서 — 배드민턴·탁구·배구 같은 경기의 점수판, 보드·카드 게임의 라운드 점수표, 주사위·동전·경기 시계를 한 앱에 담았습니다.">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/upbytwo/manual/ko.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/manual/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/manual/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/manual/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/upbytwo/manual/zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/upbytwo/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/manual/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="윌리 프로젝트">
+    <meta property="og:title" content="UpByTwo 사용 설명서 - 윌리 프로젝트">
+    <meta property="og:description" content="UpByTwo 사용 설명서 — 배드민턴·탁구·배구 같은 경기의 점수판, 보드·카드 게임의 라운드 점수표, 주사위·동전·경기 시계를 한 앱에 담았습니다.">
+    <meta property="og:url" content="https://willee.net/apps/upbytwo/manual/ko.html">
+    <meta property="og:image" content="https://willee.net/images/og_image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 40px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.4rem; margin-bottom: 16px; color: #1A365D; border-left: 4px solid #2EC4B6; padding-left: 12px; }
+        section h3 { font-size: 1.1rem; color: #1A365D; margin: 16px 0 8px; }
+        section p { margin-bottom: 12px; color: #64748B; }
+        section ul { padding-left: 20px; margin-bottom: 12px; }
+        section ul ul { margin: 6px 0 0; }
+        section li { margin-bottom: 6px; color: #64748B; font-size: 0.95rem; }
+        section li strong { color: #1A365D; }
+        code { white-space: pre-wrap; }
+
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        .info-table th, .info-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+        .info-table th { color: #1A365D; background: #F0FDFC; white-space: nowrap; }
+        .info-table td { color: #64748B; }
+
+        .share-example { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-family: Consolas, 'Courier New', monospace; color: #1A365D; line-height: 1.7; overflow-x: auto; }
+
+        .contact-box { background: #F0FDFC; border: 1px solid #2EC4B6; border-radius: 8px; padding: 20px; margin-top: 8px; }
+        .contact-box p { margin-bottom: 8px; }
+        .contact-box p:last-child { margin-bottom: 0; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/ko/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>UpByTwo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>매뉴얼</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html" class="active">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html">简体</a>
+            <a href="zh-Hant.html">繁體</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <div style="display:inline-flex; align-items:center; gap:16px;">
+            <img src="../images/app_icon.webp" alt="UpByTwo" style="width:60px; height:60px; border-radius:14px;">
+            <div style="text-align:left;">
+                <h1>UpByTwo</h1>
+                <p>사용 설명서</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+<section>
+    <div class="container">
+        <h2>앱 정보</h2>
+        <table class="info-table">
+            <tr><th>앱 이름</th><td>UpByTwo</td></tr>
+            <tr><th>버전</th><td>1.0.0</td></tr>
+            <tr><th>개발</th><td>Willee Project</td></tr>
+            <tr><th>지원 플랫폼</th><td>Android</td></tr>
+        </table>
+        <p>배드민턴·탁구·배구 같은 경기의 점수판, 보드·카드 게임의 라운드 점수표, 주사위·동전·경기 시계를 한 앱에 담았습니다. 이름은 'up by two'(두 점 앞섬)에서 왔습니다.</p>
+        <ul>
+            <li>회원가입도, 로그인도 없습니다. 경기와 점수표, 기록은 기기 안에 저장됩니다.</li>
+            <li><strong>인터넷 없이도 쓸 수 있습니다.</strong> 인터넷은 앱 아래 광고와 이용 통계·오류 보고를 보낼 때만 씁니다.</li>
+            <li>앱이 권한을 묻는 일은 없습니다. 구독도, 앱 안 결제도, 유료 잠금도 없습니다.</li>
+            <li>언어는 기기 설정을 따릅니다. 한국어·영어·일본어·중국어(간체·번체)를 지원하고, 설정에서 직접 고를 수도 있습니다.</li>
+            <li>바뀔 때마다 바로 기기에 저장됩니다(9장).</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>1. 시작하기</h2>
+        <ul>
+            <li>처음 켜면 <strong>무엇의 점수를 매길까요?</strong> 화면이 나옵니다. 고르는 것은 셋입니다.
+                <ul>
+                    <li><strong>경기 점수판</strong>: 종목을 누르면 바로 그 종목의 경기가 시작됩니다(2·3·4장). 타일에는 목표 점수와 세트(게임) 수가 보입니다(자유 규칙 제외).</li>
+                    <li><strong>보드·카드 게임 점수표</strong>(여러 사람의 라운드 점수): 점수표를 엽니다(5장).</li>
+                    <li><strong>주사위·시계</strong>(주사위, 동전 던지기, 경기 시계): 도구를 엽니다(7장).</li>
+                </ul>
+            </li>
+            <li>이 화면은 <strong>메뉴에서 언제든 바꿀 수 있어요.</strong> 고르면 다시 나오지 않고, 고르지 않고 나가면 다음에 다시 나옵니다. 위 막대의 <strong>설정</strong> 단추로 설정을 엽니다(8장).</li>
+            <li>다음부터는 앱을 켜면 마지막에 쓰던 점수판이나 점수표가 열립니다.</li>
+            <li>경기 화면 왼쪽 위의 <strong>메뉴</strong>를 누르면 아래에서 메뉴가 올라옵니다. 위 묶음 <strong>경기 점수판</strong>은 이 화면에서 할 일이고, 아래 묶음 <strong>다른 화면</strong>은 다른 화면으로 가는 곳입니다.</li>
+        </ul>
+        <table class="info-table">
+            <tr><th>메뉴</th><th>하는 일</th></tr>
+            <tr><td>새 경기</td><td>종목·규칙·팀을 고르고 새 경기를 시작합니다(3장)</td></tr>
+            <tr><td>이름·색</td><td>두 팀의 이름과 색을 고칩니다</td></tr>
+            <tr><td>경기 끝내기</td><td>경기를 지금 끝냅니다(4장)</td></tr>
+            <tr><td>라운드 점수표</td><td>점수표를 엽니다(5장)</td></tr>
+            <tr><td>테이블 도구</td><td>주사위·동전·시계를 엽니다(7장)</td></tr>
+            <tr><td>기록</td><td>지난 경기와 점수표를 봅니다(6장)</td></tr>
+            <tr><td>설정·정보</td><td>설정과 앱 정보를 엽니다(8장)</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>2. 경기 점수판</h2>
+        <ul>
+            <li>화면은 두 반쪽입니다. 한 반쪽이 한 팀이고, 큰 숫자가 점수입니다.</li>
+            <li><strong>반쪽을 누르면 그 편이 1점을 얻어요.</strong> 처음 켜면 <strong>이렇게 써요</strong> 안내가 한 번 나옵니다(<strong>알겠어요</strong>로 닫습니다).</li>
+            <li>세로로 들면 두 반쪽이 위아래로, 가로로 들면 왼쪽·오른쪽으로 놓입니다. 돌리면 화면이 따라 돕니다.</li>
+        </ul>
+        <h3>누르는 규칙</h3>
+        <p>실수로 점수가 오르지 않게 앱이 눌림을 걸러 냅니다.</p>
+        <ul>
+            <li>손을 뗄 때 셉니다. 누른 채 손가락이 많이 움직이면 세지 않습니다.</li>
+            <li>손가락 두 개가 함께 닿아 있으면 세지 않습니다. 다만 한참 먼저 닿아 있던 손가락(가로로 쥔 엄지 등)은 두 손가락으로 치지 않습니다.</li>
+            <li>너무 오래 누르고 있으면 세지 않습니다.</li>
+            <li>같은 반쪽을 바로 다시 누르면 세지 않습니다.</li>
+            <li>세지 않은 누름은 점수도, 소리도, 진동도 없습니다.</li>
+        </ul>
+        <h3>점수 고치기</h3>
+        <p>−1·<strong>되돌리기</strong>·<strong>서브 고침</strong> 단추는 세로로 들면 두 반쪽 사이 줄에, 가로로 들면 위 줄에 있습니다. <strong>코트 바꿈</strong> 단추는 세로·가로 모두 위 줄에 있습니다.</p>
+        <table class="info-table">
+            <tr><th>단추</th><th>하는 일</th></tr>
+            <tr><td>−1</td><td>그 편 점수를 1 뺍니다. 팀 색으로 보입니다</td></tr>
+            <tr><td><strong>되돌리기</strong></td><td>마지막으로 한 것을 취소합니다. 여러 번 누르면 더 앞으로 돌아갑니다</td></tr>
+            <tr><td><strong>서브 고침</strong></td><td>서브하는 편을 바로잡습니다(서브가 보이는 종목만)</td></tr>
+            <tr><td><strong>코트 바꿈</strong></td><td>두 팀의 자리를 서로 바꿉니다</td></tr>
+        </table>
+        <ul>
+            <li><strong>서브</strong>: 랠리를 이기는 편이 서브하는 종목은 서브하는 편에 '서브' 표시가 뜹니다. 배드민턴은 <strong>오른쪽 칸</strong>·<strong>왼쪽 칸</strong>도 함께 보입니다. 서브 표시가 없는 종목(족구, 자유 규칙에서 '없음')은 <strong>서브 고침</strong> 단추도 없습니다.</li>
+            <li>세트 안 코트 바꿈 때가 되면 위 줄에 <strong>코트를 바꿀 때예요</strong> 알림과 <strong>바꿈</strong> 단추가 뜹니다. 누르면 코트를 바꾸고, 그냥 이어서 하면 다음 점에서 사라집니다.</li>
+            <li>반쪽 아래 작은 줄에는 끝난 세트의 점수와 규칙 이름이 보입니다. 세트가 둘 이상인 경기는 반쪽에 <strong>이긴 세트</strong>도 보입니다.</li>
+            <li>목표 점수가 없는 경기(자유 규칙)는 위 줄에 <strong>다음 세트</strong> 단추가 있어, 누르면 세트를 넘깁니다.</li>
+        </ul>
+        <h3>화면 켜 두기</h3>
+        <ul>
+            <li><strong>경기 중 화면 켜 두기</strong>(설정, 처음부터 켜져 있음)를 켜 두면 경기 화면과 메뉴를 보는 동안 화면이 꺼지지 않습니다. 마지막으로 누르고 30분이 지나면 꺼져요.</li>
+            <li>설정 화면 등 다른 화면으로 가면 화면 켜 두기는 풀립니다.</li>
+        </ul>
+        <h3>작은 시계</h3>
+        <p>경기 시계가 도는 동안(7장) 위 줄에 작은 시계가 보입니다. 누르면 시계 화면이 열리고, 끝난 시계도 한 번 보기 전까지는 남아 있습니다.</p>
+        <h3>이어서 하기</h3>
+        <p>마지막으로 점수를 바꾼 지 12시간이 넘은 경기가 남아 있으면, 앱을 켤 때 <strong>이 경기를 이어서 할까요?</strong>가 나옵니다. <strong>이어 하기</strong>나 <strong>새 경기</strong>를 고릅니다.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>3. 새 경기: 종목과 규칙</h2>
+        <p>메뉴 → <strong>새 경기</strong>에서 고릅니다. 위쪽의 <strong>시작</strong>을 누르면 시작합니다.</p>
+        <h3>종목</h3>
+        <p><strong>종목</strong> 칩에서 고릅니다. 종목을 고르면 그 종목의 값이 채워집니다.</p>
+        <table class="info-table">
+            <tr><th>종목</th><th>처음 값</th></tr>
+            <tr><td>배드민턴 21점제</td><td>21점, 20:20부터 2점 차(상한 30점), 3게임</td></tr>
+            <tr><td>배드민턴 15점제</td><td>15점제(3×15), 14:14부터 2점 차(상한 21점), 3게임</td></tr>
+            <tr><td>탁구</td><td>11점, 10:10부터 2점 차, 5게임(1·3·5·7 중 고름)</td></tr>
+            <tr><td>배구</td><td>25점, 마지막 세트 15점, 2점 차, 5세트</td></tr>
+            <tr><td>비치발리볼</td><td>21점, 마지막 세트 15점, 2점 차, 3세트</td></tr>
+            <tr><td>족구</td><td>15점, 2점 차(상한 19점), 3세트</td></tr>
+            <tr><td>피클볼 랠리 점수</td><td>11점, 2점 차, 1게임(1·3·5·7 중 고름)</td></tr>
+            <tr><td>자유 규칙</td><td>모든 값을 직접 고릅니다</td></tr>
+        </table>
+        <h3>값 고치기</h3>
+        <p>종목 아래 값을 고칠 수 있습니다.</p>
+        <table class="info-table">
+            <tr><th>항목</th><th>하는 일</th></tr>
+            <tr><td>세트 목표 점수</td><td>한 세트(게임)를 이기는 점수. 자유 규칙은 <strong>목표 없음</strong>도 고를 수 있습니다</td></tr>
+            <tr><td>마지막 세트(게임) 목표 점수</td><td>마지막 세트의 목표입니다. <strong>같음</strong>이면 위와 같습니다</td></tr>
+            <tr><td>2점 차로 이기기</td><td>켜면 목표에 닿은 뒤에도 2점 차가 나야 이깁니다</td></tr>
+            <tr><td>상한 점수</td><td>이 점수에 닿으면 2점 차가 없어도 끝납니다. <strong>없음</strong>도 고를 수 있습니다</td></tr>
+            <tr><td>세트(게임) 수</td><td>몇 세트(게임) 경기인지. 모든 종목에서 1·3·5·7 중 고르고, 자유 규칙은 <strong>끝없음</strong>도 있습니다</td></tr>
+            <tr><td>서브 표시</td><td><strong>없음</strong>, <strong>랠리를 이긴 편이 서브</strong>, <strong>2점마다 번갈아</strong> (자유 규칙만)</td></tr>
+            <tr><td>세트마다 코트 바꾸기</td><td>세트가 끝날 때 코트를 바꿉니다(자유 규칙만)</td></tr>
+        </table>
+        <ul>
+            <li>목표를 바꾸면 맞지 않게 된 값(상한 점수, 세트 안 코트 바꿈 알림)은 저절로 꺼지고, <strong>바꾼 값에 맞지 않아 끈 것</strong>에 보입니다.</li>
+            <li><strong>처음 값으로</strong>를 누르면 그 종목의 처음 값으로 돌아갑니다.</li>
+            <li>마지막으로 쓴 값은 종목마다 기억합니다.</li>
+        </ul>
+        <h3>팀과 첫 서브</h3>
+        <ul>
+            <li><strong>팀</strong>에서 두 팀의 <strong>이름</strong>과 <strong>색</strong>을 고릅니다. 이름을 비워 두면 <strong>A팀</strong>·<strong>B팀</strong>입니다. 이름은 경기 중에도 메뉴 → <strong>이름·색</strong>에서 바꿀 수 있습니다.</li>
+            <li>서브가 보이는 종목은 <strong>첫 서브</strong>를 고릅니다. <strong>동전 던지기</strong>를 누르면 앱이 한 팀을 골라 줍니다.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>4. 세트·경기 끝과 결과</h2>
+        <ul>
+            <li>세트(게임)가 끝나면 <strong>{n}세트 끝</strong>(또는 <strong>{n}게임 끝</strong>) 카드가 뜹니다. 점수와 <strong>{팀} 승리</strong>가 보이고, <strong>되돌리기</strong>와 <strong>다음 세트</strong>(<strong>다음 게임</strong>)가 있습니다. 카드는 뜬 뒤 잠깐 동안 눌러도 반응하지 않습니다. 실수로 닫히지 않게 하려는 것입니다.</li>
+            <li>종목에 따라 카드에서 더 고릅니다. 비치발리볼은 세트마다 <strong>첫 서브</strong>와 <strong>코트 바꿈</strong>을, 피클볼은 <strong>첫 서브</strong>를 고릅니다. 배구와 비치발리볼은 마지막 세트 앞에서 토스로 정한 대로 <strong>첫 서브</strong>와 <strong>코트 바꿈</strong>을 고릅니다(<strong>마지막 세트예요. 토스로 정한 대로 고르세요.</strong>).</li>
+            <li>코트는 대부분 세트마다 저절로 바뀝니다(종목마다 다름).</li>
+            <li>경기가 끝나면 <strong>경기 끝</strong> 카드가 뜹니다. <strong>되돌리기</strong>나 <strong>확인</strong>을 누릅니다. <strong>확인</strong>을 누르면 <strong>경기 결과</strong> 화면이 나옵니다.</li>
+        </ul>
+        <h3>경기 결과</h3>
+        <table class="info-table">
+            <tr><th>단추</th><th>하는 일</th></tr>
+            <tr><td>같은 팀·규칙으로 다시</td><td>같은 팀과 규칙으로 새 경기를 시작합니다</td></tr>
+            <tr><td>새 경기</td><td>새 경기 화면을 엽니다(3장)</td></tr>
+            <tr><td>공유</td><td>결과를 글로 공유합니다</td></tr>
+            <tr><td>되돌리기</td><td>마지막 점수를 취소하고 경기로 돌아갑니다</td></tr>
+        </table>
+        <ul>
+            <li><strong>공유</strong>는 Android 공유 창을 엽니다. 팀 이름과 점수가 든 글이 만들어지고, 끝에 이 앱의 Google Play 링크가 붙습니다. 어느 앱으로 보낼지는 이용자가 고르고, 개발자에게는 가지 않습니다.</li>
+            <li>가로 화면에서는 단추가 오른쪽 열에 있습니다.</li>
+        </ul>
+        <h3>중간에 끝내기</h3>
+        <p>메뉴 → <strong>경기 끝내기</strong>를 누르면 <strong>경기를 지금 끝낼까요?</strong>가 나옵니다. 이긴 세트가 많은 편이 이기고, 같으면 지금 세트에서 앞선 편이 이기고, 그것도 같으면 비김입니다. <strong>끝내기</strong>를 누르면 결과에 <strong>끝냄</strong>으로 남습니다. <strong>되돌리기</strong>로 다시 이어 갈 수 있습니다.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>5. 라운드 점수표</h2>
+        <p>보드·카드 게임처럼 여러 사람이 라운드마다 점수를 받는 게임을 적습니다. 사람 수에 제한이 없습니다. 메뉴 → <strong>라운드 점수표</strong>나 처음 고르기 화면의 <strong>보드·카드 게임 점수표</strong>로 엽니다.</p>
+        <h3>새 점수표</h3>
+        <p><strong>새 점수표</strong> 화면에서 정하고 <strong>시작</strong>을 누릅니다.</p>
+        <table class="info-table">
+            <tr><th>항목</th><th>하는 일</th></tr>
+            <tr><td>플레이어</td><td>이름을 적습니다(비우면 <strong>플레이어 1</strong>처럼 번호). 앞의 색 동그라미로 색을 고르고, 단추로 <strong>표에서 빼기</strong>. <strong>플레이어 더하기</strong>로 늘립니다</td></tr>
+            <tr><td>이기는 쪽</td><td><strong>높은 점수</strong>가 이기는지 <strong>낮은 점수</strong>가 이기는지</td></tr>
+            <tr><td>끝내는 조건</td><td><strong>목표 점수</strong>(누군가 그 점수에 닿으면 끝), <strong>라운드 수</strong>(정한 라운드를 마치면 끝), <strong>없음</strong>(손으로 끝냄)</td></tr>
+        </table>
+        <ul>
+            <li>처음에는 이름 없는 네 사람입니다. 지난번에 쓴 사람과 규칙을 기억해 둡니다.</li>
+        </ul>
+        <h3>점수 넣기</h3>
+        <ul>
+            <li>표는 사람 카드가 위에 있고, 아래로 라운드가 쌓입니다. 사람 카드에는 이름과 합계, 순위가 보입니다.</li>
+            <li>넣을 칸이 골라져 있습니다. 아래 숫자판으로 숫자를 넣고 <strong>다음</strong>을 누르면 다음 사람으로 넘어가요. 모두 넣으면 라운드가 끝납니다.</li>
+            <li><strong>부호 바꾸기</strong>로 +·−를, <strong>한 자리 지우기</strong>로 숫자를 한 자리 지웁니다.</li>
+            <li>칸을 직접 누르면 그 칸으로 옮겨 고칠 수 있습니다. 이미 마친 라운드의 칸도 고칠 수 있습니다.</li>
+            <li>지금 라운드에 점수를 하나라도 넣으면 그 줄 바로 아래에 <strong>3라운드 끝</strong>(지금 라운드 번호) 단추가 나옵니다. 빈칸이 있어도 지금 라운드를 마칩니다(<strong>빈칸은 0점</strong>).</li>
+            <li>합계는 모든 라운드로 셉니다. 끝내는 조건은 마친 라운드만 봅니다.</li>
+            <li>같은 점수는 순위도 같고 <strong>공동 승리</strong>가 됩니다(예: 공동 1위).</li>
+            <li>점수표 화면 위 줄의 <strong>플레이어 더하기</strong> 단추나 메뉴의 <strong>플레이어 더하기</strong>로 사람을 더합니다.</li>
+        </ul>
+        <h3>사람 창</h3>
+        <p>사람 카드를 누르면 창이 열립니다.</p>
+        <ul>
+            <li><strong>이름</strong>, <strong>색</strong>을 고칩니다.</li>
+            <li><strong>나감</strong>을 켜면 <strong>점수는 남기고 순위에서만 빼요.</strong> 끝내는 조건에서도 빠집니다. 다시 끄면 돌아옵니다.</li>
+            <li><strong>표에서 빼기</strong>는 아직 점수가 없는 사람만, 점수표가 끝나기 전에만 쓸 수 있습니다.</li>
+            <li><strong>완료</strong>로 닫습니다.</li>
+        </ul>
+        <h3>끝내기와 결과</h3>
+        <ul>
+            <li>끝내는 조건에 닿으면 <strong>게임 끝</strong> 카드가 뜹니다. 이긴 사람이 보이고(같은 점이면 <strong>공동 승리</strong>), <strong>고치기</strong>와 <strong>확인</strong>이 있습니다. <strong>고치기</strong>를 누르면 표로 돌아가 칸을 고칠 수 있고, <strong>확인</strong>을 누르면 <strong>게임 결과</strong> 화면이 나옵니다.</li>
+            <li>손으로 끝내려면 메뉴 → <strong>점수표 끝내기</strong>를 누릅니다. <strong>점수표를 지금 끝낼까요?</strong> 창에서 <strong>끝내기</strong>를 누르면 지금 합계로 순위를 정합니다.</li>
+        </ul>
+        <table class="info-table">
+            <tr><th>결과 화면 단추</th><th>하는 일</th></tr>
+            <tr><td>같은 사람으로 새 게임</td><td>같은 사람과 규칙으로 새 점수표를 엽니다</td></tr>
+            <tr><td>새 점수표</td><td>새 점수표 화면을 엽니다</td></tr>
+            <tr><td>공유</td><td>결과를 글로 공유합니다(이름과 점수가 들어갑니다)</td></tr>
+            <tr><td>되돌리기</td><td>끝낸 점수표를 다시 열어 표로 돌아갑니다. 넣은 칸은 그대로입니다</td></tr>
+        </table>
+        <ul>
+            <li><strong>점수표에서 화면 켜 두기</strong>(설정, 처음에는 꺼져 있음)를 켜면 점수표 화면이 켜진 채로 있습니다.</li>
+            <li>메뉴에서 <strong>경기 점수판</strong>으로 돌아갈 수 있습니다.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>6. 기록</h2>
+        <p>메뉴 → <strong>기록</strong>에 경기와 점수표가 남습니다. 경기는 첫 점수를, 점수표는 첫 칸을 넣을 때부터 남습니다. 기록 수에 한도는 없습니다.</p>
+        <ul>
+            <li>목록은 <strong>오늘</strong>·<strong>어제</strong>·날짜로 묶입니다. 경기는 두 편의 이름과 이긴 세트 수(한 세트 경기는 점수), 종목과 세트 점수, 시각이 보이고 이긴 편에 컵이 붙습니다. 점수표는 라운드 수와 사람별 합계가 순위 차례로 보이고 1위에 컵이 붙습니다(다섯 명부터는 세 명과 <strong>+N</strong>). 이어 하는 중이면 <strong>진행 중</strong>이 붙습니다. 아직 없으면 <strong>아직 기록이 없어요.</strong>가 보입니다.</li>
+            <li>줄을 누르면 자세히 화면이 열립니다. 결과와 게임(세트)별 점수 표(경기, 이긴 쪽 점수는 굵고 걸린 시간이 보입니다), 순위와 라운드 표(점수표), 규칙이 보입니다.
+                <ul>
+                    <li>위 막대의 <strong>공유</strong>로 결과를 글로 공유하고, <strong>지우기</strong>로 기록을 지웁니다.</li>
+                    <li><strong>진행 중</strong>인 기록은 <strong>이어 하기</strong>로 이어 합니다.</li>
+                    <li>이 앱 버전이 열지 못하는 기록은 <strong>이 버전에서 열 수 없는 기록</strong>으로 보입니다.</li>
+                </ul>
+            </li>
+            <li>목록에서도 지웁니다. 위 막대의 <strong>지우기</strong>를 누르거나 기록을 길게 누르면 고르는 화면이 됩니다. 지울 기록을 누르거나 맨 위의 <strong>모두 선택</strong>으로 모두 고른 뒤 <strong>지우기</strong>를 누릅니다. 기록 여럿을 모두 지울 때만 <strong>기록을 모두 지울까요?</strong>가 나옵니다. <strong>닫기</strong>(X)나 뒤로 가기를 누르면 지우지 않고 목록으로 돌아갑니다.</li>
+            <li>지우면 <strong>지웠어요.</strong>(여럿이면 <strong>3개를 지웠어요.</strong>처럼 지운 수)와 <strong>되돌리기</strong>가 잠시 나옵니다. 그때 <strong>되돌리기</strong>를 누르면 지운 기록이 돌아옵니다. 누르지 않으면 목록에서 사라지고, 기기에는 7일 동안 남았다가 그 뒤 앱을 켤 때 완전히 지워집니다.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>7. 테이블 도구</h2>
+        <p>메뉴 → <strong>테이블 도구</strong>나 처음 고르기 화면의 <strong>주사위·시계</strong>로 엽니다. 위의 탭 <strong>주사위</strong>·<strong>동전</strong>·<strong>시계</strong>로 바꿉니다. 메뉴로 열면 마지막에 본 도구가 열립니다.</p>
+        <h3>주사위</h3>
+        <ul>
+            <li><strong>개수</strong>는 1~6개, <strong>면</strong>은 d4·d6·d8·d10·d12·d20 중에서 고릅니다(처음은 d6 두 개).</li>
+            <li>큰 칸을 누르거나(<strong>누르면 굴려요</strong>) <strong>굴리기</strong>를 누르면 굴립니다. 주사위마다 나온 눈과 <strong>합계</strong>가 보입니다.</li>
+            <li><strong>최근</strong>에 최근 20번이 남습니다. <strong>최근 기록 지우기</strong>로 비웁니다.</li>
+        </ul>
+        <h3>동전</h3>
+        <ul>
+            <li>큰 칸을 누르거나(<strong>누르면 던져요</strong>) <strong>동전 던지기</strong>를 누르면 던집니다. <strong>앞면</strong>이나 <strong>뒷면</strong>이 나옵니다.</li>
+            <li><strong>최근</strong>에 최근 20번의 앞뒤와 <strong>앞면 N · 뒷면 M</strong>이 보입니다. <strong>최근 기록 지우기</strong>로 비웁니다.</li>
+        </ul>
+        <h3>시계</h3>
+        <p>경기 시간을 재는 시계입니다.</p>
+        <ul>
+            <li>방식은 <strong>거꾸로 세기</strong>와 <strong>스톱워치</strong> 중에서 고릅니다. 시작한 뒤에는 바꿀 수 없고, <strong>다시</strong>를 눌러야 바꿀 수 있습니다.</li>
+            <li>거꾸로 세기는 <strong>길이</strong>를 고릅니다(30초부터 20분까지 여덟 가지). 아래의 −1:00, −0:10, +0:10, +1:00으로 더 고칩니다(5초부터 99분 59초까지).</li>
+            <li><strong>시작</strong>으로 시작하고, <strong>멈춤</strong>과 <strong>이어서</strong>로 멈췄다 이어 하고, <strong>다시</strong>로 처음으로 돌립니다.</li>
+            <li>0이 되면 <strong>끝났어요</strong>가 보이고 부저가 울리며 진동합니다(설정의 <strong>효과음</strong>·<strong>진동</strong>을 켰을 때). <strong>부저는 앱이 화면에 있을 때만 울립니다.</strong> 앱이 뒤에 있으면 울리지 않고, 돌아오면 <strong>{시각}에 끝났어요</strong>로 알려 줍니다. 알림이나 알람은 없습니다.</li>
+            <li>시계가 도는 동안은 어느 화면에서든 화면이 켜진 채로 있습니다. 0에 닿거나 멈추면 바로 풀립니다.</li>
+            <li>시계가 도는 동안 경기 화면 위 줄에 작은 시계가 보입니다(2장).</li>
+        </ul>
+        <h3>효과 줄이기</h3>
+        <p>설정의 <strong>효과 줄이기</strong>를 켜면 주사위가 흔들리고 동전이 도는 모습이 없어집니다. 결과는 같습니다.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>8. 설정과 정보</h2>
+        <p>경기 화면 메뉴 → <strong>설정·정보</strong>(또는 처음 고르기 화면의 <strong>설정</strong> 단추)로 엽니다.</p>
+        <h3>소리와 효과</h3>
+        <table class="info-table">
+            <tr><th>항목</th><th>하는 일</th></tr>
+            <tr><td>효과음</td><td>점수 소리 등을 켜고 끕니다</td></tr>
+            <tr><td>진동</td><td>진동을 켜고 끕니다</td></tr>
+            <tr><td>효과 줄이기</td><td>흔들림·깜빡임 같은 효과를 줄입니다</td></tr>
+            <tr><td>경기 중 화면 켜 두기</td><td>경기 화면이 켜진 채로 있습니다(2장)</td></tr>
+            <tr><td>점수표에서 화면 켜 두기</td><td>점수표 화면이 켜진 채로 있습니다(5장)</td></tr>
+        </table>
+        <h3>일반</h3>
+        <table class="info-table">
+            <tr><th>항목</th><th>하는 일</th></tr>
+            <tr><td>언어</td><td><strong>기기 언어</strong>(기본)를 따르거나 목록에서 고릅니다(English · 日本語 · 한국어 · 简体中文 · 繁體中文)</td></tr>
+            <tr><td>개인정보 보호 옵션</td><td>광고 동의 내용을 확인하거나 바꿉니다. 동의가 필요한 지역(유럽 등)에서만 보입니다</td></tr>
+            <tr><td>앱 정보</td><td>버전, <strong>사용법</strong>(이 설명서), <strong>스토어에서 평가하기</strong>, <strong>개인정보처리방침</strong>, <strong>오픈소스 라이선스</strong>, <strong>다른 앱</strong>(누르면 스토어가 열립니다)과 <strong>모든 앱 보기</strong></td></tr>
+        </table>
+        <p>화면은 늘 짙은 남색 바탕입니다. 기기의 어두운 모드를 켜면 조금 더 어두워집니다. 앱 안에 따로 스위치는 없습니다.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>9. 저장과 새 폰으로 옮기기</h2>
+        <ul>
+            <li><strong>저장</strong>: 바뀔 때마다 바로 기기에 저장합니다. 앱을 닫아도 경기와 점수표가 그대로입니다.</li>
+            <li><strong>하루 한 번 사본</strong>: 앱은 저장 파일의 사본을 하루에 한 번 한 벌 남깁니다. 저장 파일이 망가졌을 때 기록을 되살리는 데만 씁니다.</li>
+            <li><strong>새 폰으로 옮기기</strong>: 서버나 계정이 없으므로 내보내기·가져오기는 없습니다. 구글 백업(안드로이드 자동 백업)이 켜져 있으면 설정과 경기·점수표·기록이 함께 백업되어, 새 기기에 같은 구글 계정으로 로그인한 뒤 앱을 설치하면 돌아옵니다. 하루 한 번 두는 사본은 백업에 들지 않습니다. 원하지 않으면 안드로이드 설정의 백업 메뉴에서 끌 수 있습니다.</li>
+            <li>앱을 지우면 기기의 데이터도 지워집니다.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>10. 자주 묻는 것</h2>
+        <p><strong>점수가 한 번 눌렀는데 오르지 않아요.</strong> 손을 뗄 때 세고, 너무 오래 누르거나 미끄러지면, 또 직전에 눌렀던 반쪽을 바로 다시 누르면 세지 않습니다. 짧게 한 번 톡 눌러 주세요.</p>
+        <p><strong>점수가 잘못 올랐어요.</strong> −1 단추로 그 편 점수를 빼거나 <strong>되돌리기</strong>로 마지막 것을 취소합니다.</p>
+        <p><strong>서브 표시가 틀려요.</strong> <strong>서브 고침</strong>을 누르면 서브하는 편이 바뀝니다.</p>
+        <p><strong>코트를 바꿔야 할 때 알려 주나요?</strong> 종목마다 규칙에 맞는 때에 <strong>코트를 바꿀 때예요</strong> 알림이 뜨고, 세트가 끝나면 코트가 저절로 바뀝니다. 직접 바꿀 때는 <strong>코트 바꿈</strong>을 누릅니다.</p>
+        <p><strong>종목이 없어요.</strong> <strong>자유 규칙</strong>에서 목표 점수, 2점 차, 세트 수, 서브를 직접 정하세요.</p>
+        <p><strong>끝난 경기를 되살릴 수 있나요?</strong> 경기 결과 화면의 <strong>되돌리기</strong>로 마지막 점수를 취소하고 이어 합니다.</p>
+        <p><strong>경기를 지웠어요.</strong> 지운 직후라면 <strong>되돌리기</strong>를 누르세요(6장).</p>
+        <p><strong>점수표 사람을 더하고 싶어요.</strong> 점수표 위 줄의 단추나 메뉴의 <strong>플레이어 더하기</strong>를 쓰세요. 점수가 없는 사람은 <strong>표에서 빼기</strong>도 됩니다.</p>
+        <p><strong>시계가 화면이 꺼진 사이에도 맞나요?</strong> 네. 앱이 화면에 없는 동안에도 흐른 시간으로 셉니다. 다만 부저는 앱이 앞에 있을 때만 울립니다.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>11. 광고와 개인정보</h2>
+        <ul>
+            <li>앱 맨 아래에 배너 광고가 하나 있습니다. 이것이 유일한 광고입니다. 키보드가 뜨면 광고 띠는 가려집니다.</li>
+            <li>동의가 필요한 지역(유럽 등)에서는 처음 켤 때 광고 동의 창이 나타나고, 나중에 설정의 <strong>개인정보 보호 옵션</strong>에서 바꿀 수 있습니다.</li>
+            <li>앱 안 결제는 없습니다. 경기·점수표의 이름과 점수는 개발자에게 보내지 않습니다.</li>
+            <li>자세한 내용은 <a href="../privacy/ko.html">개인정보처리방침</a>을 보세요.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>12. 문의</h2>
+        <div class="contact-box">
+            <p><a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">사업자등록번호: 157-05-00709 | 통신판매업 신고번호: 제2026-화성동탄-1057호</p>
+    <p style="margin-top:8px;"><a href="/ko/">홈</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>블로그</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>
