@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+    <title>UpByTwo - 윌리 프로젝트</title>
+    <meta name="description" content="UpByTwo는 배드민턴·탁구부터 배구·족구·피클볼(랠리 점수)까지 두 편의 점수를 세는 경기 점수판이에요. 보드·카드 게임의 라운드 점수표, 주사위·동전·경기 시계가 있는 테이블 도구, 끝난 경기와 점수표를 모아 두는 기록까지 한 앱에 담았어요.">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/upbytwo/ko.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/upbytwo/zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="윌리 프로젝트">
+    <meta property="og:title" content="UpByTwo - 윌리 프로젝트">
+    <meta property="og:description" content="UpByTwo는 배드민턴·탁구부터 배구·족구·피클볼(랠리 점수)까지 두 편의 점수를 세는 경기 점수판이에요. 보드·카드 게임의 라운드 점수표, 주사위·동전·경기 시계가 있는 테이블 도구, 끝난 경기와 점수표를 모아 두는 기록까지 한 앱에 담았어요.">
+    <meta property="og:url" content="https://willee.net/apps/upbytwo/ko.html">
+    <meta property="og:image" content="https://willee.net/apps/upbytwo/images/og_image_ko.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 48px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.5rem; margin-bottom: 16px; color: #1A365D; }
+        section p { margin-bottom: 12px; }
+
+        .app-header { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .app-meta h2 { margin-bottom: 4px; color: #1A365D; }
+        .app-meta p { color: #64748B; margin-bottom: 4px; }
+        .badge { display: inline-block; background: #2EC4B6; color: #fff; font-size: 0.8rem; padding: 2px 10px; border-radius: 12px; margin-right: 4px; transition: background 0.2s; }
+        a.badge:hover { background: #D4AF37; color: #fff; text-decoration: none; }
+
+        .features { list-style: none; padding: 0; }
+        .features li { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+        .features li strong { display: block; margin-bottom: 4px; color: #2EC4B6; }
+        .features li span { color: #64748B; font-size: 0.95rem; }
+
+        .platforms { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .platform { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; text-align: center; flex: 1; min-width: 120px; transition: border-color 0.2s, background 0.2s; }
+        .platform:hover { border-color: #2EC4B6; }
+        a.platform:hover { border-color: #D4AF37; background: #FFFBEB; }
+        .platform strong { display: block; font-size: 1rem; color: #1A365D; }
+        .platform span { color: #64748B; font-size: 0.85rem; }
+
+        .graphic-banner { width: 100%; max-width: 800px; margin: 24px auto 0; border-radius: 12px; overflow: hidden; }
+        .graphic-banner img { width: 100%; display: block; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/ko/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>UpByTwo</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html" class="active">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html">中文</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <h1>UpByTwo</h1>
+        <p>경기 점수판과 보드게임 점수표, 주사위와 경기 시계까지 한 앱에 담았어요.</p>
+        <div class="store-cta"><span>Google Play 출시 예정</span></div>
+        <div class="graphic-banner">
+            <img src="images/UpByTwo_ko_feature.webp" alt="UpByTwo — 경기 점수판과 보드게임 점수표, 주사위와 경기 시계까지 한 앱에 담았어요." width="1024" height="500">
+        </div>
+    </div>
+</header>
+
+<main>
+<section id="overview">
+    <div class="container">
+        <div class="app-header">
+            <img src="images/app_icon.webp" alt="UpByTwo 아이콘" style="width:100px; height:100px; border-radius:20px;">
+            <div class="app-meta">
+                <h2>UpByTwo</h2>
+                <div>
+                    <span class="badge">Android (출시 예정)</span>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:20px;">UpByTwo는 배드민턴·탁구부터 배구·족구·피클볼(랠리 점수)까지 두 편의 점수를 세는 경기 점수판이에요. 보드·카드 게임의 라운드 점수표, 주사위·동전·경기 시계가 있는 테이블 도구, 끝난 경기와 점수표를 모아 두는 기록까지 한 앱에 담았어요.</p>
+    </div>
+</section>
+
+<section id="screenshots">
+    <div class="container">
+        <h2>스크린샷</h2>
+        <div class="screenshot-gallery">
+            <img src="images/UpByTwo_ko_01_match_land.webp" alt="가로 경기 판 — 배드민턴 21점제 복식 둘째 게임, 지은 · 민수 20 대 영호 · 수진 18, '서브'와 '오른쪽 칸' 표시" width="1920" height="960" class="shot-wide" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ko_02_picker.webp" alt="처음 고르기 — '무엇의 점수를 매길까요?', 경기 점수판 여덟 가지(배드민턴 21점제·15점제, 탁구, 배구, 비치발리볼, 족구, 피클볼 랠리 점수, 자유 규칙), 보드·카드 게임 점수표, 주사위·시계" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ko_03_match.webp" alt="세로 경기 판 — 탁구 단식 넷째 게임, 서브하는 지은 10 대 영호 8(게임 2 대 1)" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ko_04_match_end.webp" alt="경기 끝 카드 — '지은 승리', 게임 3 대 1과 게임별 점수, '되돌리기'와 '확인'" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ko_05_sheet.webp" alt="라운드 점수표 — 네 사람의 합계와 순위(지은 55, 영호 53, 민수 52, 수진 49), 숫자판으로 6라운드 점수를 넣는 중" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ko_06_sheet_result.webp" alt="게임 결과 — '영호 승리', 순위(영호 36, 지은 28, 수진 25, 민수 24)와 '같은 사람으로 새 게임', 라운드 표" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ko_07_dice.webp" alt="테이블 도구의 주사위 — 주사위 셋(5·6·4), 합계 15, 개수와 면(d4~d20) 고르기, 최근 기록" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ko_08_clock.webp" alt="테이블 도구의 경기 시계 — 거꾸로 세기 5:00, 길이 고르기(0:30~20:00)와 '시작'" width="480" height="960" loading="lazy" decoding="async">
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="container">
+        <h2>주요 기능</h2>
+        <ul class="features">
+            <li>
+                <strong>경기 점수판</strong>
+                <span>화면의 한쪽을 누르면 그 편에 1점이 올라가요. 숫자가 커서 멀리서도 보이고, 가로·세로 화면을 모두 써요. 작은 −1 단추와 여러 단계 되돌리기가 있어요. 쓸어서 빼는 동작은 일부러 넣지 않아서, 누름이 쓸어내림으로 잘못 읽히는 일이 없어요.</span>
+            </li>
+            <li>
+                <strong>종목별 규칙</strong>
+                <span>규칙을 고르면 점수판이 따라가요.<br>• 배드민턴 21점제: 3게임 2선승, 20:20부터 2점 차, 30점 상한<br>• 배드민턴 15점제(3×15): 14:14부터 2점 차, 21점 상한, 셋째 게임 8점에 코트 바꿈<br>• 탁구: 11점, 기본 5게임(3게임·7게임도 고를 수 있어요), 2점마다 서브가 바뀌고 10:10부터는 1점마다 바뀌어요<br>• 배구: 25점, 5세트는 15점, 5세트 3선승<br>• 비치발리볼: 21점, 셋째 세트 15점, 7점마다 코트 바꿈 알림(셋째 세트는 5점마다)<br>• 족구: 15점, 19점 상한, 3세트 2선승<br>• 피클볼 랠리 점수: 11점, 기본 1게임(3게임도 고를 수 있어요). 서버 번호(셋째 숫자)는 세지 않아요.<br>• 자유 규칙: 목표 점수, 2점 차, 상한, 세트 수, 서브, 코트 바꿈을 직접 골라요</span>
+            </li>
+            <li>
+                <strong>서브와 코트 바꿈</strong>
+                <span>서브하는 편 표시는 배드민턴·탁구·배구·비치발리볼·피클볼 랠리 점수에서 저절로 바뀌고, 실제와 다르면 서브 고침 단추로 맞바꿔요. 배드민턴은 서브 칸을 '오른쪽 칸', '왼쪽 칸'이라는 글로 보여 줘요. 코트 바꿈 단추를 누르면 두 편의 이름과 점수가 화면에서 자리를 맞바꿔요. 게임 사이에는 코트가 저절로 바뀌고, 게임 안에서 규칙대로 바꿀 때가 되면 소리와 함께 알려 줘요.</span>
+            </li>
+            <li>
+                <strong>경기 끝과 공유</strong>
+                <span>게임이나 세트가 끝나면 카드가 알려 주고, 경기가 끝나면 결과 화면에서 글로 공유할 수 있어요. 팀 이름(20자까지)과 색은 직접 골라요.</span>
+            </li>
+            <li>
+                <strong>라운드 점수표</strong>
+                <span>보드·카드 게임에서 사람마다 이름과 색을 정하고, 숫자판으로 라운드마다 점수를 넣어요. ±로 마이너스 점수도 넣을 수 있어요. 높은 점수가 이기는지 낮은 점수가 이기는지, 목표 점수나 라운드 수로 끝낼지 끝내는 조건 없이 갈지도 골라요. 같은 점수는 함께 순위가 되고, 중간에 빠지는 사람은 '나감'으로 두면 점수는 남고 순위에서만 빠져요. '라운드 끝'을 누르면 빈칸은 0점이 돼요.</span>
+            </li>
+            <li>
+                <strong>네 명이 넘어도</strong>
+                <span>사람은 네 명에서 멈추지 않아요. 폰 한 화면에 8명까지 보이고, 더 많으면 옆으로 밀어요. 끝나면 끝 카드와 결과가 나오고, 되돌리기와 '같은 사람으로 새 게임'도 있어요. 점수를 더해 줄 뿐이라 게임마다 다른 특별 규칙까지는 몰라요. 설정의 '점수표에서 화면 켜 두기'를 켜면 점수표에서도 마지막으로 누르고 30분 동안 화면이 꺼지지 않아요.</span>
+            </li>
+            <li>
+                <strong>테이블 도구</strong>
+                <span>• 주사위: 1~6개를 굴리고, 면은 4·6·8·10·12·20 가운데 골라요. 합계와 최근 20번의 기록이 보여요.<br>• 동전: 던져서 앞면과 뒷면이 몇 번 나왔는지 세요.<br>• 경기 시계: 거꾸로 세기와 스톱워치가 있어요. 도는 동안 화면이 켜져 있고, 경기 화면 위에 작은 시계가 떠요. 0이 되면 앱이 화면에 있을 때만 부저가 울려요. 앱이 뒤에 있으면 울리지 않고, 돌아오면 끝난 시각이 보여요.<br>주사위와 동전의 결과는 누르는 순간 정해져요. 흔들리는 그림은 보기만 하는 것이고, 설정의 '효과 줄이기'로 끌 수 있어요.</span>
+            </li>
+            <li>
+                <strong>기록</strong>
+                <span>끝난 경기와 점수표가 날짜별로 남고, 진행 중인 것도 함께 보여요. 열어서 자세히 보거나 이어 하거나 공유할 수 있어요. 지운 바로 뒤에는 되돌릴 수 있고, 모두 선택해서 한꺼번에 지울 수도 있어요.</span>
+            </li>
+            <li>
+                <strong>화면, 소리, 저장</strong>
+                <span>경기 중에는 화면이 켜져 있다가 마지막으로 누르고 30분이 지나면 꺼져요. 소리와 진동은 따로 켜고 끌 수 있어요. 점수와 기록은 폰에 저장되고 인터넷이 없어도 쓸 수 있어요. 계정이나 로그인은 없고, 개발자가 운영하는 서버도 없어요. 광고와 이용 통계에는 Google 서비스를 쓰는데, 다루는 내용은 개인정보처리방침에 적혀 있어요. 기기의 Google 백업이 켜져 있으면 설정과 기록도 그 백업에 들어가요.</span>
+            </li>
+            <li>
+                <strong>이용 조건</strong>
+                <span>정기 결제나 잠금 해제, 앱 안 구매가 필요한 기능은 없어요. 광고는 맨 아래 배너 하나이고, 점수를 누르는 자리에서 멀찍이 떨어져 있어요. 화면 전체를 덮는 광고는 나오지 않아요. 앱 안의 글은 한국어, 영어, 일본어, 중국어 두 가지(간체·번체)예요. 이름 UpByTwo는 듀스에서 두 점 차로 앞서야 이긴다는 규칙, 'up by two'에서 왔어요.</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section id="platforms">
+    <div class="container">
+        <h2>지원 플랫폼</h2>
+        <div class="platforms">
+            <div class="platform">
+                <strong>Android</strong>
+                <span>출시 예정</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="manual">
+    <div class="container">
+        <h2>사용 설명서</h2>
+        <p>UpByTwo의 사용 설명서를 확인할 수 있습니다.</p>
+        <div class="platforms">
+            <a href="manual/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>사용 설명서</span>
+            </a>
+            <a href="manual/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>User Guide</span>
+            </a>
+            <a href="manual/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>使い方</span>
+            </a>
+            <a href="manual/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>使用说明</span>
+            </a>
+            <a href="manual/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>使用說明</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="privacy">
+    <div class="container">
+        <h2>개인정보처리방침</h2>
+        <p>UpByTwo의 개인정보처리방침을 확인할 수 있습니다.</p>
+        <div class="platforms">
+            <a href="privacy/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>개인정보처리방침</span>
+            </a>
+            <a href="privacy/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>Privacy Policy</span>
+            </a>
+            <a href="privacy/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>プライバシーポリシー</span>
+            </a>
+            <a href="privacy/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>隐私政策</span>
+            </a>
+            <a href="privacy/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>隱私權政策</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>문의</h2>
+        <p>앱 관련 문의사항은 아래로 연락해주세요.</p>
+        <p><strong>이메일:</strong> <a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        <p><strong>개발:</strong> <a href="/ko/">윌리 프로젝트 (Willee Project)</a></p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">사업자등록번호: 157-05-00709 | 통신판매업 신고번호: 제2026-화성동탄-1057호</p>
+    <p style="margin-top:8px;"><a href="/ko/">홈</a> | <a href="privacy/ko.html">개인정보처리방침</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>블로그</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

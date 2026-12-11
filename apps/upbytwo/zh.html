@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+    <title>UpByTwo - Willee Project</title>
+    <meta name="description" content="UpByTwo 是一款三合一的计分器·记分牌：双方比赛用的“比赛记分牌”、桌游和纸牌游戏用的“逐轮计分表”，以及带骰子、抛硬币和比赛计时器的“桌面工具”。羽毛球、乒乓球、排球的比分都能记，打完的比赛和计分表会保存在“记录”里。">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/upbytwo/zh.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/upbytwo/zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="UpByTwo - Willee Project">
+    <meta property="og:description" content="UpByTwo 是一款三合一的计分器·记分牌：双方比赛用的“比赛记分牌”、桌游和纸牌游戏用的“逐轮计分表”，以及带骰子、抛硬币和比赛计时器的“桌面工具”。羽毛球、乒乓球、排球的比分都能记，打完的比赛和计分表会保存在“记录”里。">
+    <meta property="og:url" content="https://willee.net/apps/upbytwo/zh.html">
+    <meta property="og:image" content="https://willee.net/apps/upbytwo/images/og_image_zh.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 48px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.5rem; margin-bottom: 16px; color: #1A365D; }
+        section p { margin-bottom: 12px; }
+
+        .app-header { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .app-meta h2 { margin-bottom: 4px; color: #1A365D; }
+        .app-meta p { color: #64748B; margin-bottom: 4px; }
+        .badge { display: inline-block; background: #2EC4B6; color: #fff; font-size: 0.8rem; padding: 2px 10px; border-radius: 12px; margin-right: 4px; transition: background 0.2s; }
+        a.badge:hover { background: #D4AF37; color: #fff; text-decoration: none; }
+
+        .features { list-style: none; padding: 0; }
+        .features li { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+        .features li strong { display: block; margin-bottom: 4px; color: #2EC4B6; }
+        .features li span { color: #64748B; font-size: 0.95rem; }
+
+        .platforms { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .platform { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; text-align: center; flex: 1; min-width: 120px; transition: border-color 0.2s, background 0.2s; }
+        .platform:hover { border-color: #2EC4B6; }
+        a.platform:hover { border-color: #D4AF37; background: #FFFBEB; }
+        .platform strong { display: block; font-size: 1rem; color: #1A365D; }
+        .platform span { color: #64748B; font-size: 0.85rem; }
+
+        .graphic-banner { width: 100%; max-width: 800px; margin: 24px auto 0; border-radius: 12px; overflow: hidden; }
+        .graphic-banner img { width: 100%; display: block; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/zh/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>UpByTwo</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html" class="active">中文</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <h1>UpByTwo</h1>
+        <p>比赛记分牌、桌游计分表，还有骰子和比赛计时器，都在一个应用里。</p>
+        <div class="store-cta"><span>即将在 Google Play 推出</span></div>
+        <div class="graphic-banner">
+            <img src="images/UpByTwo_zh_feature.webp" alt="UpByTwo — 比赛记分牌、桌游计分表，还有骰子和比赛计时器，都在一个应用里。" width="1024" height="500">
+        </div>
+    </div>
+</header>
+
+<main>
+<section id="overview">
+    <div class="container">
+        <div class="app-header">
+            <img src="images/app_icon.webp" alt="UpByTwo 图标" style="width:100px; height:100px; border-radius:20px;">
+            <div class="app-meta">
+                <h2>UpByTwo</h2>
+                <div>
+                    <span class="badge">Android (即将推出)</span>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:20px;">UpByTwo 是一款三合一的计分器·记分牌：双方比赛用的“比赛记分牌”、桌游和纸牌游戏用的“逐轮计分表”，以及带骰子、抛硬币和比赛计时器的“桌面工具”。羽毛球、乒乓球、排球的比分都能记，打完的比赛和计分表会保存在“记录”里。</p>
+    </div>
+</section>
+
+<section id="screenshots">
+    <div class="container">
+        <h2>截图</h2>
+        <div class="screenshot-gallery">
+            <img src="images/UpByTwo_zh_01_match_land.webp" alt="横屏记分牌 — 羽毛球 21分制双打第二局，小雨/子轩 20 比 欣怡/浩然 18，显示“发球”和“右发球区”" width="1920" height="960" class="shot-wide" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_zh_02_picker.webp" alt="首次选择 — “要给什么计分？”，八种比赛记分牌（羽毛球 21分制·15分制、乒乓球、排球、沙滩排球、足排球、匹克球（每球得分）、自定义），桌游·纸牌游戏计分表，骰子·计时器" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_zh_03_match.webp" alt="竖屏记分牌 — 乒乓球单打第四局，发球的小雨 10 比 欣怡 8（局数 2 比 1）" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_zh_04_match_end.webp" alt="比赛结束卡片 — “小雨获胜”，局数 3 比 1 和每局比分，“撤销”和“确定”" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_zh_05_sheet.webp" alt="逐轮计分表 — 四位玩家的合计和名次（小雨 55、欣怡 53、子轩 52、浩然 49），正在用数字键盘输入第 6 轮分数" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_zh_06_sheet_result.webp" alt="游戏结果 — “欣怡获胜”，名次（欣怡 36、小雨 28、浩然 25、子轩 24）和“同样的玩家再开一局”，逐轮表格" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_zh_07_dice.webp" alt="桌面工具的骰子 — 三颗骰子（5、6、4），合计 15，数量和面数（d4～d20）选择与最近结果" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_zh_08_clock.webp" alt="桌面工具的计时器 — 倒计时 5:00，时长选择（0:30～20:00）和“开始”" width="480" height="960" loading="lazy" decoding="async">
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="container">
+        <h2>主要功能</h2>
+        <ul class="features">
+            <li>
+                <strong>比赛记分牌</strong>
+                <span>点按屏幕的一侧，这一方就加 1 分。数字很大，横屏竖屏都能用。有小小的 −1 按钮，还有可以连续退回多步的“撤销”。没有滑动扣分的操作，所以不会把点按误认成滑动。</span>
+            </li>
+            <li>
+                <strong>各项目的规则</strong>
+                <span>选好规则，记分牌就会跟着走：<br>• 羽毛球 21分制：三局两胜，20:20 起须领先 2 分，30 分封顶<br>• 羽毛球 15分制（3×15）：14:14 起须领先 2 分，21 分封顶，第三局打到 8 分时交换场地<br>• 乒乓球：11 分，默认五局（也可选三局、七局），每 2 分换发球，10:10 之后每 1 分换发球<br>• 排球：25 分，第五局 15 分，先赢三局者胜<br>• 沙滩排球：21 分，第三局 15 分，每 7 分提示交换场地（第三局每 5 分）<br>• 足排球：15 分，19 分封顶，三局两胜<br>• 匹克球（每球得分）：11 分，默认一局（也可选三局）。不记发球员序号（第三个数字）<br>• 自定义：目标分、领先 2 分、封顶分、局数、发球和交换场地都由你自己选</span>
+            </li>
+            <li>
+                <strong>发球与交换场地</strong>
+                <span>羽毛球、乒乓球、排球、沙滩排球和匹克球（每球得分）里，发球方的标记会自动切换；和实际不符时，用“更正发球方”换回来。羽毛球还会用文字标出是“右发球区”还是“左发球区”。点“交换场地”，两队的名称和比分会在屏幕上对调位置。局与局之间会自动交换场地，打到一局中间该换场地时，会伴随提示音提醒你。</span>
+            </li>
+            <li>
+                <strong>比赛结束与分享</strong>
+                <span>一局或一盘结束时，会弹出卡片告诉你；整场比赛结束后进入结果页，可以把结果以文字分享出去。每一方的名称（最多 20 个字）和颜色都可以自己定。</span>
+            </li>
+            <li>
+                <strong>逐轮计分表</strong>
+                <span>玩桌游和纸牌游戏时，给每位玩家起名字、选颜色，再用数字键盘输入每一轮的分数，用 ± 可以输入负分。可以选高分赢还是低分赢，也可以选达到目标分结束、打满几轮结束，或者不设结束条件。同分的玩家并列名次，中途离开的人标成“已退出”，分数留着，只是不再参与排名。点“结束第 N 轮”时，空格记 0 分。</span>
+            </li>
+            <li>
+                <strong>不止四个人</strong>
+                <span>玩家人数不会停在四个。手机一屏能看到 8 位，再多就左右滑动。结束后会出现结束卡片和结果，可以撤销，也可以“同样的玩家再开一局”。它只负责把分数加起来，不了解每个游戏各自的特殊计分规则。在设置里打开“计分表中保持屏幕常亮”，用计分表时，最后一次点按后 30 分钟内屏幕不会熄灭。</span>
+            </li>
+            <li>
+                <strong>桌面工具</strong>
+                <span>• 骰子：一次掷 1 到 6 个，面数可选 4、6、8、10、12、20，显示合计和最近 20 次的结果。<br>• 硬币：抛硬币，并统计正面和反面各出现几次。<br>• 比赛计时器：有倒计时和秒表。运行期间屏幕保持常亮，比赛记分牌上方会出现一个小时钟。倒数到 0 时，蜂鸣声只在应用显示在屏幕上时响起；应用在后台时不会响，回来后会显示结束的时间。<br>骰子和硬币的结果在你点按的那一刻就定了，翻滚的动画只是看的。设置里的“减少特效”可以把它关掉。</span>
+            </li>
+            <li>
+                <strong>记录</strong>
+                <span>打完的比赛和计分表按日期保存，还没结束的也在里面。可以打开查看详情、继续、分享，也可以删除。刚删完就能撤销，还可以全选后一次删除。</span>
+            </li>
+            <li>
+                <strong>屏幕、声音与保存</strong>
+                <span>比赛期间屏幕保持常亮，最后一次点按 30 分钟后关闭。声音和振动可以分别开关。比分和记录保存在手机里，没有网络也能用。没有账号和登录，也没有开发者运营的服务器。广告和使用统计用到了 Google 的服务，具体处理的内容写在隐私政策里。如果设备开启了 Google 备份，设置和记录也会一起备份。</span>
+            </li>
+            <li>
+                <strong>使用条件</strong>
+                <span>所有功能都不需要订阅、付费解锁或应用内购买。广告只有屏幕底部的一条横幅，离点按得分的位置有一段距离，没有全屏广告。界面语言有韩语、英语、日语和中文（简体、繁体）。名字 UpByTwo 来自 up by two，也就是平分后要领先两分才能赢的规则。</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section id="platforms">
+    <div class="container">
+        <h2>支持平台</h2>
+        <div class="platforms">
+            <div class="platform">
+                <strong>Android</strong>
+                <span>即将推出</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="manual">
+    <div class="container">
+        <h2>使用手册</h2>
+        <p>查看 UpByTwo 应用的使用手册。</p>
+        <div class="platforms">
+            <a href="manual/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>사용 설명서</span>
+            </a>
+            <a href="manual/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>User Guide</span>
+            </a>
+            <a href="manual/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>使い方</span>
+            </a>
+            <a href="manual/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>使用说明</span>
+            </a>
+            <a href="manual/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>使用說明</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="privacy">
+    <div class="container">
+        <h2>隐私政策</h2>
+        <p>查看 UpByTwo 应用的隐私政策。</p>
+        <div class="platforms">
+            <a href="privacy/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>개인정보처리방침</span>
+            </a>
+            <a href="privacy/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>Privacy Policy</span>
+            </a>
+            <a href="privacy/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>プライバシーポリシー</span>
+            </a>
+            <a href="privacy/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>隐私政策</span>
+            </a>
+            <a href="privacy/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>隱私權政策</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>联系我们</h2>
+        <p>有关应用的咨询请通过以下方式联系我们。</p>
+        <p><strong>邮箱:</strong> <a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        <p><strong>开发:</strong> <a href="/zh/">Willee Project</a></p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">营业执照号: 157-05-00709 | 电商经营许可证号: 第2026-华城东滩-1057号</p>
+    <p style="margin-top:8px;"><a href="/zh/">首页</a> | <a href="privacy/zh.html">隐私政策</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>博客</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

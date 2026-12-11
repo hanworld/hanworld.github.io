@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+    <title>UpByTwo - Willee Project</title>
+    <meta name="description" content="UpByTwo is a scoreboard in three parts: a match scoreboard for two sides, a round score sheet for board and card games, and table tools with dice, a coin flip and a game clock. Use it as a badminton scoreboard, a table tennis scoreboard or a volleyball scoreboard, and keep every match and score sheet in History.">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/upbytwo/en.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/upbytwo/zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="UpByTwo - Willee Project">
+    <meta property="og:description" content="UpByTwo is a scoreboard in three parts: a match scoreboard for two sides, a round score sheet for board and card games, and table tools with dice, a coin flip and a game clock. Use it as a badminton scoreboard, a table tennis scoreboard or a volleyball scoreboard, and keep every match and score sheet in History.">
+    <meta property="og:url" content="https://willee.net/apps/upbytwo/en.html">
+    <meta property="og:image" content="https://willee.net/apps/upbytwo/images/og_image_en.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 48px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.5rem; margin-bottom: 16px; color: #1A365D; }
+        section p { margin-bottom: 12px; }
+
+        .app-header { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .app-meta h2 { margin-bottom: 4px; color: #1A365D; }
+        .app-meta p { color: #64748B; margin-bottom: 4px; }
+        .badge { display: inline-block; background: #2EC4B6; color: #fff; font-size: 0.8rem; padding: 2px 10px; border-radius: 12px; margin-right: 4px; transition: background 0.2s; }
+        a.badge:hover { background: #D4AF37; color: #fff; text-decoration: none; }
+
+        .features { list-style: none; padding: 0; }
+        .features li { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+        .features li strong { display: block; margin-bottom: 4px; color: #2EC4B6; }
+        .features li span { color: #64748B; font-size: 0.95rem; }
+
+        .platforms { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .platform { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; text-align: center; flex: 1; min-width: 120px; transition: border-color 0.2s, background 0.2s; }
+        .platform:hover { border-color: #2EC4B6; }
+        a.platform:hover { border-color: #D4AF37; background: #FFFBEB; }
+        .platform strong { display: block; font-size: 1rem; color: #1A365D; }
+        .platform span { color: #64748B; font-size: 0.85rem; }
+
+        .graphic-banner { width: 100%; max-width: 800px; margin: 24px auto 0; border-radius: 12px; overflow: hidden; }
+        .graphic-banner img { width: 100%; display: block; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/en/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>UpByTwo</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html" class="active">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html">中文</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <h1>UpByTwo</h1>
+        <p>A scoreboard for court games, score sheets for board games, plus dice and a game clock.</p>
+        <div class="store-cta"><span>Coming soon to Google Play</span></div>
+        <div class="graphic-banner">
+            <img src="images/UpByTwo_en_feature.webp" alt="UpByTwo — A scoreboard for court games, score sheets for board games, plus dice and a game clock." width="1024" height="500">
+        </div>
+    </div>
+</header>
+
+<main>
+<section id="overview">
+    <div class="container">
+        <div class="app-header">
+            <img src="images/app_icon.webp" alt="UpByTwo icon" style="width:100px; height:100px; border-radius:20px;">
+            <div class="app-meta">
+                <h2>UpByTwo</h2>
+                <div>
+                    <span class="badge">Android (Coming Soon)</span>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:20px;">UpByTwo is a scoreboard in three parts: a match scoreboard for two sides, a round score sheet for board and card games, and table tools with dice, a coin flip and a game clock. Use it as a badminton scoreboard, a table tennis scoreboard or a volleyball scoreboard, and keep every match and score sheet in History.</p>
+    </div>
+</section>
+
+<section id="screenshots">
+    <div class="container">
+        <h2>Screenshots</h2>
+        <div class="screenshot-gallery">
+            <img src="images/UpByTwo_en_01_match_land.webp" alt="Landscape scoreboard — badminton 21-point doubles, game 2: Mia &amp; Leo 20, Ava &amp; Noah 18, with Serve and Right court shown" width="1920" height="960" class="shot-wide" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_en_02_picker.webp" alt="First screen — What are you keeping score of? with eight match scoreboards (badminton 21-point and 15-point, table tennis, volleyball, beach volleyball, jokgu, pickleball rally scoring, custom), the board &amp; card game score sheet and dice &amp; clock" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_en_03_match.webp" alt="Portrait scoreboard — table tennis singles, game 4: Mia serving at 10, Ava 8 (games 2–1)" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_en_04_match_end.webp" alt="Match over card — Mia wins 3 games to 1, with the game scores, Undo and OK" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_en_05_sheet.webp" alt="Round score sheet — totals and ranks for four players (Mia 55, Ava 53, Leo 52, Noah 49), entering round 6 on the number pad" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_en_06_sheet_result.webp" alt="Results — Ava wins, the ranking (Ava 36, Mia 28, Noah 25, Leo 24), New game, same players and the round table" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_en_07_dice.webp" alt="Table tools: dice — three dice (5, 6, 4) totaling 15, with dice count, sides (d4–d20) and recent rolls" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_en_08_clock.webp" alt="Table tools: game clock — a 5:00 countdown, length choices (0:30–20:00) and Start" width="480" height="960" loading="lazy" decoding="async">
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="container">
+        <h2>Key Features</h2>
+        <ul class="features">
+            <li>
+                <strong>Match scoreboard</strong>
+                <span>Tap a side of the screen to give it a point. The numbers are big, and it works in portrait and landscape. A small −1 button takes a point away, and Undo steps back through your last actions. There is no swipe-to-subtract, so a tap is never misread.</span>
+            </li>
+            <li>
+                <strong>Rule sets</strong>
+                <span>Pick a rule set and the scoreboard follows it:<br>• Badminton 21-point: best of 3 games, a 2-point lead from 20-20, a cap at 30<br>• Badminton 15-point (3×15): a 2-point lead from 14-14, a cap at 21, a side switch at 8 in the third game<br>• Table tennis: games to 11, best of 5 by default (or 3, or 7), serve changing every 2 points and every point from 10-10<br>• Volleyball: sets to 25, a fifth set to 15<br>• Beach volleyball: sets to 21, a third set to 15, a side-switch reminder every 7 points (5 in the third)<br>• Jokgu: sets to 15 with a cap at 19, best of 3<br>• Pickleball (rally scoring): games to 11. It does not track the server number, the third number in side-out scoring.<br>• Custom: choose the target score, win by 2, a point cap, the number of sets, the serve indicator and side switching</span>
+            </li>
+            <li>
+                <strong>Serve and sides</strong>
+                <span>The serving side is marked and updates itself in badminton, table tennis, volleyball, beach volleyball and pickleball rally scoring; Change server fixes it if needed. Badminton spells out the serving court as Right court or Left court. Switch sides trades the teams' places on screen, and between games it happens for you. A sound and a reminder tell you when a rule calls for a switch mid-game.</span>
+            </li>
+            <li>
+                <strong>Names, colors and sharing</strong>
+                <span>Each side gets a name of up to 20 characters and a color you choose. A finished match can be shared as text.</span>
+            </li>
+            <li>
+                <strong>Round score sheet</strong>
+                <span>For board games and card games, add players with a name and a color each, and type every round's scores on a number pad, with plus and minus for negative points. Choose whether the highest or the lowest score wins, and whether the game ends at a target score, after a number of rounds, or not at all. Tied players share a rank, and a player marked Out keeps their scores but leaves the ranking. End round counts blanks as 0.</span>
+            </li>
+            <li>
+                <strong>More than four players</strong>
+                <span>The table does not stop at four players: eight fit on one phone screen, and a longer list scrolls sideways. You can undo, and New game, same players starts over. It adds up scores and does not know any game's special scoring rules.</span>
+            </li>
+            <li>
+                <strong>Table tools</strong>
+                <span>• Dice: a dice roller for 1 to 6 dice with 4, 6, 8, 10, 12 or 20 sides, the total, and your last 20 rolls<br>• Coin: flip a coin and count heads and tails<br>• Game clock: countdown or stopwatch. The screen stays on while it runs, and a small clock sits above the match scoreboard. At zero a buzzer sounds only while UpByTwo is on screen; in the background it stays silent and shows when time ran out once you return.<br>Each roll and flip is decided the moment you tap. The tumbling is only animation, and Reduce effects in Settings turns it off.</span>
+            </li>
+            <li>
+                <strong>History</strong>
+                <span>Matches and score sheets are saved by date, those in progress included. Open one to continue, share or delete it. Select all clears many at once, and you can undo right after a delete.</span>
+            </li>
+            <li>
+                <strong>Screen and saving</strong>
+                <span>During a match the screen stays awake until 30 minutes after your last tap. Scores are saved on your phone and the app works offline, with no account or sign-in and no server of its own. If your phone's Google backup is on, your settings and records go into it. It uses Google's advertising and usage statistics services; the privacy policy explains what they handle.</span>
+            </li>
+            <li>
+                <strong>Simple terms</strong>
+                <span>Nothing is locked behind a subscription, an upgrade or a purchase. The one ad is a banner at the very bottom, away from the buttons you press, and no ad takes over the screen. The app speaks English, Korean, Japanese and both Chinese scripts. The name comes from up by two, the lead a deuce game needs to be won.</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section id="platforms">
+    <div class="container">
+        <h2>Supported Platforms</h2>
+        <div class="platforms">
+            <div class="platform">
+                <strong>Android</strong>
+                <span>Coming Soon</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="manual">
+    <div class="container">
+        <h2>User Manual</h2>
+        <p>Check out the user manual for the UpByTwo app.</p>
+        <div class="platforms">
+            <a href="manual/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>사용 설명서</span>
+            </a>
+            <a href="manual/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>User Guide</span>
+            </a>
+            <a href="manual/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>使い方</span>
+            </a>
+            <a href="manual/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>使用说明</span>
+            </a>
+            <a href="manual/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>使用說明</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="privacy">
+    <div class="container">
+        <h2>Privacy Policy</h2>
+        <p>Check out the privacy policy for the UpByTwo app.</p>
+        <div class="platforms">
+            <a href="privacy/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>개인정보처리방침</span>
+            </a>
+            <a href="privacy/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>Privacy Policy</span>
+            </a>
+            <a href="privacy/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>プライバシーポリシー</span>
+            </a>
+            <a href="privacy/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>隐私政策</span>
+            </a>
+            <a href="privacy/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>隱私權政策</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>Contact</h2>
+        <p>For app-related inquiries, please contact us below.</p>
+        <p><strong>Email:</strong> <a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        <p><strong>Developer:</strong> <a href="/en/">Willee Project</a></p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">Business Reg. No.: 157-05-00709 | E-Commerce Reg. No.: 2026-Hwaseong Dongtan-1057</p>
+    <p style="margin-top:8px;"><a href="/en/">Home</a> | <a href="privacy/en.html">Privacy Policy</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Blog</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

@@ -227,6 +227,8 @@ a.platform:hover { background: var(--card); }
 /* 스크린샷: 폰 화면처럼 둥글게, 옆으로 밀면 한 장씩 멈춤 */
 .screenshot-gallery { gap: 18px; padding: 8px 4px 28px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .screenshot-gallery img { width: auto; height: 440px; border-radius: 26px; border: 0; box-shadow: var(--shot-shadow); scroll-snap-align: start; }
+/* 가로 스크린샷(2:1): 세로 그림과 같은 높이면 폰·설명서 폭보다 넓어 잘려 보이므로 보이는 폭에 맞춘다 */
+.screenshot-gallery img.shot-wide { width: min(880px, 100%); height: auto; align-self: center; }
 .screenshot-caption { color: var(--muted); }
 
 /* ---------- 설명서·방침 ---------- */

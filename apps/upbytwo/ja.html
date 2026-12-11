@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+    <title>UpByTwo - Willee Project</title>
+    <meta name="description" content="UpByTwoは、得点板・スコアボードとして使える3部構成のアプリです。2チームの「試合の得点板」、ボードゲームやカードゲームの「ラウンド点数表」、サイコロ・コイントス・試合時計がそろう「テーブルツール」があり、終わった試合や点数表は記録に残ります。バドミントンや卓球、バレーボールの得点板としても使えます。">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/upbytwo/ja.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/upbytwo/zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="UpByTwo - Willee Project">
+    <meta property="og:description" content="UpByTwoは、得点板・スコアボードとして使える3部構成のアプリです。2チームの「試合の得点板」、ボードゲームやカードゲームの「ラウンド点数表」、サイコロ・コイントス・試合時計がそろう「テーブルツール」があり、終わった試合や点数表は記録に残ります。バドミントンや卓球、バレーボールの得点板としても使えます。">
+    <meta property="og:url" content="https://willee.net/apps/upbytwo/ja.html">
+    <meta property="og:image" content="https://willee.net/apps/upbytwo/images/og_image_ja.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 48px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.5rem; margin-bottom: 16px; color: #1A365D; }
+        section p { margin-bottom: 12px; }
+
+        .app-header { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .app-meta h2 { margin-bottom: 4px; color: #1A365D; }
+        .app-meta p { color: #64748B; margin-bottom: 4px; }
+        .badge { display: inline-block; background: #2EC4B6; color: #fff; font-size: 0.8rem; padding: 2px 10px; border-radius: 12px; margin-right: 4px; transition: background 0.2s; }
+        a.badge:hover { background: #D4AF37; color: #fff; text-decoration: none; }
+
+        .features { list-style: none; padding: 0; }
+        .features li { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+        .features li strong { display: block; margin-bottom: 4px; color: #2EC4B6; }
+        .features li span { color: #64748B; font-size: 0.95rem; }
+
+        .platforms { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .platform { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; text-align: center; flex: 1; min-width: 120px; transition: border-color 0.2s, background 0.2s; }
+        .platform:hover { border-color: #2EC4B6; }
+        a.platform:hover { border-color: #D4AF37; background: #FFFBEB; }
+        .platform strong { display: block; font-size: 1rem; color: #1A365D; }
+        .platform span { color: #64748B; font-size: 0.85rem; }
+
+        .graphic-banner { width: 100%; max-width: 800px; margin: 24px auto 0; border-radius: 12px; overflow: hidden; }
+        .graphic-banner img { width: 100%; display: block; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/fonts/pretendard-jp.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/ja/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>UpByTwo</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html" class="active">日本語</a>
+            <a href="zh.html">中文</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <h1>UpByTwo</h1>
+        <p>試合の得点板、ボードゲームの点数表、サイコロと試合時計をひとつのアプリに。</p>
+        <div class="store-cta"><span>Google Play で近日公開</span></div>
+        <div class="graphic-banner">
+            <img src="images/UpByTwo_ja_feature.webp" alt="UpByTwo — 試合の得点板、ボードゲームの点数表、サイコロと試合時計をひとつのアプリに。" width="1024" height="500">
+        </div>
+    </div>
+</header>
+
+<main>
+<section id="overview">
+    <div class="container">
+        <div class="app-header">
+            <img src="images/app_icon.webp" alt="UpByTwo アイコン" style="width:100px; height:100px; border-radius:20px;">
+            <div class="app-meta">
+                <h2>UpByTwo</h2>
+                <div>
+                    <span class="badge">Android (近日公開)</span>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:20px;">UpByTwoは、得点板・スコアボードとして使える3部構成のアプリです。2チームの「試合の得点板」、ボードゲームやカードゲームの「ラウンド点数表」、サイコロ・コイントス・試合時計がそろう「テーブルツール」があり、終わった試合や点数表は記録に残ります。バドミントンや卓球、バレーボールの得点板としても使えます。</p>
+    </div>
+</section>
+
+<section id="screenshots">
+    <div class="container">
+        <h2>スクリーンショット</h2>
+        <div class="screenshot-gallery">
+            <img src="images/UpByTwo_ja_01_match_land.webp" alt="横向きの得点板 — バドミントン 21点制ダブルスの第2ゲーム、ゆい・はると 20 対 さくら・そうた 18、「サーブ」と「右コート」の表示" width="1920" height="960" class="shot-wide" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ja_02_picker.webp" alt="最初の選択画面 — 「何の点数をつけますか？」、試合の得点板8種類（バドミントン 21点制・15点制、卓球、バレーボール、ビーチバレー、チョック（足球）、ピックルボール（ラリー得点）、カスタム）、ボード・カードゲームの点数表、サイコロ・時計" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ja_03_match.webp" alt="縦向きの得点板 — 卓球シングルスの第4ゲーム、サーブ中のゆい 10 対 さくら 8（ゲーム 2対1）" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ja_04_match_end.webp" alt="試合終了のカード — 「ゆいの勝ち」、ゲーム 3対1 と各ゲームの点数、「元に戻す」と「OK」" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ja_05_sheet.webp" alt="ラウンド点数表 — 4人の合計と順位（ゆい 55、さくら 53、はると 52、そうた 49）、テンキーで第6ラウンドの点数を入力中" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ja_06_sheet_result.webp" alt="ゲーム結果 — 「さくらの勝ち」、順位（さくら 36、ゆい 28、そうた 25、はると 24）と「同じメンバーで新しいゲーム」、ラウンドの表" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ja_07_dice.webp" alt="テーブルツールのサイコロ — サイコロ3個（5・6・4）、合計 15、個数と面の数（d4〜d20）の選択と履歴" width="480" height="960" loading="lazy" decoding="async">
+            <img src="images/UpByTwo_ja_08_clock.webp" alt="テーブルツールの試合時計 — カウントダウン 5:00、時間の選択（0:30〜20:00）と「スタート」" width="480" height="960" loading="lazy" decoding="async">
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <div class="container">
+        <h2>主な機能</h2>
+        <ul class="features">
+            <li>
+                <strong>試合の得点板</strong>
+                <span>画面の片側をタップすると、そのチームに1点が入ります。数字は大きく、縦向きでも横向きでも使えます。小さな「−1」ボタンと、複数回さかのぼれる「元に戻す」があります。スワイプで点を引く操作は付けていないので、タップがスワイプと間違われることはありません。</span>
+            </li>
+            <li>
+                <strong>競技ごとのルール</strong>
+                <span>ルールを選ぶと、得点板がそれに合わせて動きます。<br>• バドミントン 21点制：3ゲームマッチ（2ゲーム先取）、20-20から2点差、30点が上限<br>• バドミントン 15点制（3×15）：14-14から2点差、21点が上限、第3ゲームは8点でコートチェンジ<br>• 卓球：11点、基本は5ゲーム（3・7ゲームも選べます）、2点ごとにサーブ交代、10-10からは1点ごと<br>• バレーボール：25点、第5セットは15点、先に3セットを取った方が勝ち<br>• ビーチバレー：21点、第3セットは15点、7点ごとにコートチェンジの通知（第3セットは5点ごと）<br>• チョック（足球）：15点、上限19点、3セットマッチ（2セット先取）<br>• ピックルボール（ラリー得点）：11点、基本は1ゲーム（3ゲームも選べます）。サーバー番号（3つ目の数字）は数えません<br>• カスタム：目標点、2点差、上限、セット数、サーブ、コートチェンジを自分で決められます</span>
+            </li>
+            <li>
+                <strong>サーブとコートチェンジ</strong>
+                <span>サーブ側の印は、バドミントン・卓球・バレーボール・ビーチバレー・ピックルボール（ラリー得点）で自動的に切り替わります。実際と違うときは「サーブを直す」で入れ替えます。バドミントンでは、サーブのコートを「右コート」「左コート」と文字で表示します。「コートチェンジ」を押すと、2チームの名前と点数が画面上で入れ替わります。ゲームの間は自動でコートが替わり、ゲームの途中でルール上コートを替える場面になると、音とともにお知らせします。</span>
+            </li>
+            <li>
+                <strong>試合終了と共有</strong>
+                <span>ゲームやセットが終わるとカードで知らせ、試合が終わると結果画面が出て、結果をテキストで共有できます。チーム名（20文字まで）と色は自由に選べます。</span>
+            </li>
+            <li>
+                <strong>ラウンド点数表</strong>
+                <span>ボードゲームやカードゲームでは、参加者ごとに名前と色を決め、テンキーでラウンドごとの点数を入れます。±でマイナスの点数も入れられます。高い点数が勝ちか低い点数が勝ちか、目標点で終えるか、ラウンド数で終えるか、終了条件なしにするかを選べます。同点は同じ順位になり、途中で抜ける人は「離脱」にすると、点数は残ったまま順位だけから外れます。「ラウンドを終了」を押すと、空欄は0点になります。</span>
+            </li>
+            <li>
+                <strong>4人を超えても</strong>
+                <span>人数は4人で止まりません。スマホの1画面に8人まで表示でき、それ以上は横にスクロールします。終了すると最終カードと結果が出て、元に戻すことも「同じメンバーで新しいゲーム」もできます。点数を合計するだけなので、ゲームごとの特別な得点ルールには対応していません。設定の「点数表では画面をオンのままにする」をオンにすると、点数表でも最後にタップしてから30分間は画面が消えません。</span>
+            </li>
+            <li>
+                <strong>テーブルツール</strong>
+                <span>• サイコロ：1〜6個を振れて、面の数は4・6・8・10・12・20から選べます。合計と直近20回の履歴を表示します。<br>• コイン：投げて、表と裏が何回出たかを数えます。<br>• 試合時計：カウントダウンとストップウォッチがあります。動いている間は画面がオンのままで、試合の得点板の上に小さな時計が出ます。0になるとブザーが鳴りますが、アプリが画面に出ているときだけです。バックグラウンドでは鳴らず、戻ると終了した時刻が表示されます。<br>サイコロとコインの結果は、タップした瞬間に決まります。揺れる動きは見た目だけで、設定の「エフェクトを減らす」でオフにできます。</span>
+            </li>
+            <li>
+                <strong>記録</strong>
+                <span>終わった試合と点数表が日付ごとに残り、進行中のものも一緒に並びます。開いて詳細を見たり、続けたり、共有したりできます。削除した直後なら元に戻せ、すべて選択してまとめて削除することもできます。</span>
+            </li>
+            <li>
+                <strong>画面・サウンド・保存</strong>
+                <span>試合中は画面がオンのままで、最後にタップしてから30分でオフになります。サウンドとバイブレーションは別々にオン・オフできます。得点と記録は端末に保存され、オフラインでも使えます。アカウント登録やログインはなく、開発者が運営するサーバーもありません。広告と利用統計にはGoogleのサービスを使っており、扱う内容はプライバシーポリシーに書いてあります。端末のGoogleバックアップがオンなら、設定と記録もそのバックアップに入ります。</span>
+            </li>
+            <li>
+                <strong>利用条件</strong>
+                <span>定期購読や有料ロック、アプリ内課金が必要な機能はありません。広告は一番下に出るバナーが1つだけで、点数を押す場所からは離れています。画面全体を覆う広告は出ません。アプリ内の言語は韓国語、英語、日本語、中国語（簡体字・繁体字）です。名前のUpByTwoは、デュースで2点差をつけないと勝てないルール「up by two」から付けました。</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section id="platforms">
+    <div class="container">
+        <h2>対応プラットフォーム</h2>
+        <div class="platforms">
+            <div class="platform">
+                <strong>Android</strong>
+                <span>近日公開</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="manual">
+    <div class="container">
+        <h2>ユーザーマニュアル</h2>
+        <p>UpByTwo アプリのユーザーマニュアルをご確認いただけます。</p>
+        <div class="platforms">
+            <a href="manual/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>사용 설명서</span>
+            </a>
+            <a href="manual/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>User Guide</span>
+            </a>
+            <a href="manual/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>使い方</span>
+            </a>
+            <a href="manual/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>使用说明</span>
+            </a>
+            <a href="manual/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>使用說明</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="privacy">
+    <div class="container">
+        <h2>プライバシーポリシー</h2>
+        <p>UpByTwo アプリのプライバシーポリシーをご覧いただけます。</p>
+        <div class="platforms">
+            <a href="privacy/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>개인정보처리방침</span>
+            </a>
+            <a href="privacy/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>Privacy Policy</span>
+            </a>
+            <a href="privacy/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>プライバシーポリシー</span>
+            </a>
+            <a href="privacy/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>隐私政策</span>
+            </a>
+            <a href="privacy/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>隱私權政策</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>お問い合わせ</h2>
+        <p>アプリに関するお問い合わせは下記までご連絡ください。</p>
+        <p><strong>メール:</strong> <a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        <p><strong>開発:</strong> <a href="/ja/">Willee Project</a></p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">事業者登録番号: 157-05-00709 | 通信販売業届出番号: 第2026-華城東灘-1057号</p>
+    <p style="margin-top:8px;"><a href="/ja/">ホーム</a> | <a href="privacy/ja.html">プライバシーポリシー</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>ブログ</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>
