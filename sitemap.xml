@@ -5,7 +5,7 @@
   <!-- 메인 페이지 -->
   <url>
     <loc>https://willee.net/ko/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/ja/"/>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://willee.net/en/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/ja/"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://willee.net/ja/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/ja/"/>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://willee.net/zh/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/ja/"/>
@@ -1711,7 +1711,7 @@
   <!-- RotaPick 앱 페이지 -->
   <url>
     <loc>https://willee.net/apps/rotapick/ko.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/ja.html"/>
@@ -1720,7 +1720,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/rotapick/en.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/ja.html"/>
@@ -1729,7 +1729,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/rotapick/ja.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/ja.html"/>
@@ -1749,7 +1749,7 @@
   <!-- RotaPick 사용 설명서 -->
   <url>
     <loc>https://willee.net/apps/rotapick/manual/ko.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/manual/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/manual/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/manual/ja.html"/>
@@ -1759,7 +1759,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/rotapick/manual/en.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/manual/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/manual/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/manual/ja.html"/>
@@ -1769,7 +1769,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/rotapick/manual/ja.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/manual/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/manual/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/manual/ja.html"/>
@@ -1779,7 +1779,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/rotapick/manual/zh.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/manual/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/manual/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/manual/ja.html"/>
@@ -1789,7 +1789,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/rotapick/manual/zh-Hant.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/rotapick/manual/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/rotapick/manual/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/rotapick/manual/ja.html"/>
@@ -2137,7 +2137,7 @@
   <!-- UpByTwo 앱 페이지 -->
   <url>
     <loc>https://willee.net/apps/upbytwo/ko.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html"/>
@@ -2146,7 +2146,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/upbytwo/en.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html"/>
@@ -2155,7 +2155,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/upbytwo/ja.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html"/>
@@ -2164,7 +2164,7 @@
   </url>
   <url>
     <loc>https://willee.net/apps/upbytwo/zh.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/upbytwo/ko.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/upbytwo/en.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/upbytwo/ja.html"/>
