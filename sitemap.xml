@@ -2276,4 +2276,146 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/upbytwo/privacy/en.html"/>
   </url>
 
+  <!-- NumWisp 앱 페이지 -->
+  <url>
+    <loc>https://willee.net/apps/numwisp/ko.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/en.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/ja.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/zh.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/en.html"/>
+  </url>
+
+  <!-- NumWisp 사용 설명서 -->
+  <url>
+    <loc>https://willee.net/apps/numwisp/manual/ko.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/manual/en.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/manual/ja.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/manual/zh.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/manual/zh-Hant.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html"/>
+  </url>
+
+  <!-- NumWisp 개인정보처리방침 -->
+  <url>
+    <loc>https://willee.net/apps/numwisp/privacy/ko.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/privacy/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/privacy/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/privacy/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/privacy/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/privacy/en.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/privacy/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/privacy/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/privacy/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/privacy/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/privacy/ja.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/privacy/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/privacy/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/privacy/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/privacy/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/privacy/zh.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/privacy/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/privacy/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/privacy/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/privacy/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+  </url>
+  <url>
+    <loc>https://willee.net/apps/numwisp/privacy/zh-Hant.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/privacy/ko.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/privacy/ja.html"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/privacy/zh.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/privacy/zh-Hant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/privacy/en.html"/>
+  </url>
+
 </urlset>
