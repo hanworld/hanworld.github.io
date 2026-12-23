@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+    <title>NumWisp - Willee Project</title>
+    <meta name="description" content="NumWisp是一款离线的防御策略游戏，靠随机召唤和数字合并作战。花金币召唤1到9的数灵，在格子间拖动合并，别让敌人走到出口。">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/numwisp/zh.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="NumWisp - Willee Project">
+    <meta property="og:description" content="NumWisp是一款离线的防御策略游戏，靠随机召唤和数字合并作战。花金币召唤1到9的数灵，在格子间拖动合并，别让敌人走到出口。">
+    <meta property="og:url" content="https://willee.net/apps/numwisp/zh.html">
+    <meta property="og:image" content="https://willee.net/images/og_image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 48px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.5rem; margin-bottom: 16px; color: #1A365D; }
+        section p { margin-bottom: 12px; }
+
+        .app-header { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .app-meta h2 { margin-bottom: 4px; color: #1A365D; }
+        .app-meta p { color: #64748B; margin-bottom: 4px; }
+        .badge { display: inline-block; background: #2EC4B6; color: #fff; font-size: 0.8rem; padding: 2px 10px; border-radius: 12px; margin-right: 4px; transition: background 0.2s; }
+        a.badge:hover { background: #D4AF37; color: #fff; text-decoration: none; }
+
+        .features { list-style: none; padding: 0; }
+        .features li { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+        .features li strong { display: block; margin-bottom: 4px; color: #2EC4B6; }
+        .features li span { color: #64748B; font-size: 0.95rem; }
+
+        .platforms { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .platform { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 14px; text-align: center; flex: 1; min-width: 120px; transition: border-color 0.2s, background 0.2s; }
+        .platform:hover { border-color: #2EC4B6; }
+        a.platform:hover { border-color: #D4AF37; background: #FFFBEB; }
+        .platform strong { display: block; font-size: 1rem; color: #1A365D; }
+        .platform span { color: #64748B; font-size: 0.85rem; }
+
+        .graphic-banner { width: 100%; max-width: 800px; margin: 24px auto 0; border-radius: 12px; overflow: hidden; }
+        .graphic-banner img { width: 100%; display: block; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/zh/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>NumWisp</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html" class="active">中文</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <h1>NumWisp</h1>
+        <p>召唤数字，合并它们，守住道路。</p>
+        <div class="store-cta"><span>即将在 Google Play 推出</span></div>
+    </div>
+</header>
+
+<main>
+<section id="overview">
+    <div class="container">
+        <div class="app-header">
+            <img src="images/app_icon.webp" alt="NumWisp 图标" style="width:100px; height:100px; border-radius:20px;">
+            <div class="app-meta">
+                <h2>NumWisp</h2>
+                <div>
+                    <span class="badge">Android (即将推出)</span>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top:20px;">NumWisp是一款离线的防御策略游戏，靠随机召唤和数字合并作战。花金币召唤1到9的数灵，在格子间拖动合并，别让敌人走到出口。</p>
+    </div>
+</section>
+
+<section id="features">
+    <div class="container">
+        <h2>主要功能</h2>
+        <ul class="features">
+            <li>
+                <strong>合并数字</strong>
+                <span>把两个数灵合并，会变成两数之和。和正好是10时，五种单位之一会苏醒，由哪两个数凑成决定种类。<br>• 1 + 9 鱼叉：猛击最前面的敌人。<br>• 2 + 8 雷云：在敌人之间弹射，大幅削减护盾。<br>• 3 + 7 烟花：大范围爆开，打击成群的敌人。<br>• 4 + 6 霜花：伤害路上所有敌人，并让它们减速。<br>• 5 + 5 算盘：不攻击，每波产出金币。</span>
+            </li>
+            <li>
+                <strong>培养</strong>
+                <span>• 把两个同种类、★数相同的单位合并，或用剩下的数灵填满刻度，最高升到★3。<br>• 把两个同种类的★3合并，会变成另一形态：锚、雷雨、火山、冰川、罗盘。<br>• 很少出现的0是火种，可以并到已有的单位上增加伤害。<br>• 格子满了？把它拖到路上扔出去，它会在那里爆开，格子也空出来。</span>
+            </li>
+            <li>
+                <strong>带锁的首领</strong>
+                <span>首领有时会带着刻有数字的锁而来。把与锁上的数凑成10的数灵拖到首领身上，就能解开锁。请在首领到来前留好需要的数。</span>
+            </li>
+            <li>
+                <strong>双方都有卡牌</strong>
+                <span>开局时以及每过3波，从正面朝上的3张里选1张。塔罗牌会随着通关增加，最多22张。敌人也会拿卡牌，敌人持有时效果相反。</span>
+            </li>
+            <li>
+                <strong>关卡与地图</strong>
+                <span>• 一局有20波，约6分钟，每5波出现一个首领。可以用×2速度按钮。<br>• 10个关卡，3张地图（之字路、中央弯道、阶梯）。阶梯地图的空格子里会出现石头，有些棋盘格子更少。<br>• 每关有三个光点可以点亮。</span>
+            </li>
+            <li>
+                <strong>每日一局</strong>
+                <span>每日一局中，无论谁玩，地图、波次、召唤出的数和顺序都相同。想玩几次都可以，还能分享结果。</span>
+            </li>
+            <li>
+                <strong>记录、图鉴和珠子商店</strong>
+                <span>还有记录、图鉴和小小的珠子商店。卡牌、每日一局和珠子商店在通过第1关后开放。</span>
+            </li>
+            <li>
+                <strong>离线畅玩</strong>
+                <span>单人、离线、竖屏的像素画面游戏。没有网络也能游玩。网络用于广告、使用统计和错误报告。</span>
+            </li>
+            <li>
+                <strong>设置</strong>
+                <span>可在设置中调整音效、音乐、振动、减少特效和大号数字。</span>
+            </li>
+            <li>
+                <strong>多语言支持</strong>
+                <span>语言跟随系统。支持中文（简体、繁体）、英语、日语和韩语，也可以在设置中选择。</span>
+            </li>
+            <li>
+                <strong>广告与付费</strong>
+                <span>无需账号，没有应用内购买。游戏含广告：菜单画面有横幅广告，两局之间可能出现全屏广告（累计游玩满20分钟后才会出现，最多每15分钟一次）。对局进行中不显示广告。</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section id="platforms">
+    <div class="container">
+        <h2>支持平台</h2>
+        <div class="platforms">
+            <div class="platform">
+                <strong>Android</strong>
+                <span>即将推出</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="manual">
+    <div class="container">
+        <h2>使用手册</h2>
+        <p>查看 NumWisp 应用的使用手册。</p>
+        <div class="platforms">
+            <a href="manual/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>사용 설명서</span>
+            </a>
+            <a href="manual/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>How to Play</span>
+            </a>
+            <a href="manual/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>遊び方</span>
+            </a>
+            <a href="manual/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>玩法说明</span>
+            </a>
+            <a href="manual/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>玩法說明</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="privacy">
+    <div class="container">
+        <h2>隐私政策</h2>
+        <p>查看 NumWisp 应用的隐私政策。</p>
+        <div class="platforms">
+            <a href="privacy/ko.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>한국어</strong>
+                <span>개인정보처리방침</span>
+            </a>
+            <a href="privacy/en.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>English</strong>
+                <span>Privacy Policy</span>
+            </a>
+            <a href="privacy/ja.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>日本語</strong>
+                <span>プライバシーポリシー</span>
+            </a>
+            <a href="privacy/zh.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>简体中文</strong>
+                <span>隐私政策</span>
+            </a>
+            <a href="privacy/zh-Hant.html" class="platform" style="text-decoration:none; color:inherit;">
+                <strong>繁體中文</strong>
+                <span>隱私權政策</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>联系我们</h2>
+        <p>有关应用的咨询请通过以下方式联系我们。</p>
+        <p><strong>邮箱:</strong> <a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        <p><strong>开发:</strong> <a href="/zh/">Willee Project</a></p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">营业执照号: 157-05-00709 | 电商经营许可证号: 第2026-华城东滩-1057号</p>
+    <p style="margin-top:8px;"><a href="/zh/">首页</a> | <a href="privacy/zh.html">隐私政策</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>博客</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

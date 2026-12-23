@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png">
+    <title>NumWisp: How to Play - Willee Project</title>
+    <meta name="description" content="NumWisp: How to Play — NumWisp is a portrait-screen defense game.">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/numwisp/manual/en.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="NumWisp: How to Play - Willee Project">
+    <meta property="og:description" content="NumWisp: How to Play — NumWisp is a portrait-screen defense game.">
+    <meta property="og:url" content="https://willee.net/apps/numwisp/manual/en.html">
+    <meta property="og:image" content="https://willee.net/images/og_image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 40px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.4rem; margin-bottom: 16px; color: #1A365D; border-left: 4px solid #2EC4B6; padding-left: 12px; }
+        section h3 { font-size: 1.1rem; color: #1A365D; margin: 16px 0 8px; }
+        section p { margin-bottom: 12px; color: #64748B; }
+        section ul { padding-left: 20px; margin-bottom: 12px; }
+        section ul ul { margin: 6px 0 0; }
+        section li { margin-bottom: 6px; color: #64748B; font-size: 0.95rem; }
+        section li strong { color: #1A365D; }
+        code { white-space: pre-wrap; }
+
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        .info-table th, .info-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+        .info-table th { color: #1A365D; background: #F0FDFC; white-space: nowrap; }
+        .info-table td { color: #64748B; }
+
+        .share-example { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-family: Consolas, 'Courier New', monospace; color: #1A365D; line-height: 1.7; overflow-x: auto; }
+
+        .contact-box { background: #F0FDFC; border: 1px solid #2EC4B6; border-radius: 8px; padding: 20px; margin-top: 8px; }
+        .contact-box p { margin-bottom: 8px; }
+        .contact-box p:last-child { margin-bottom: 0; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/en/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <a href="../en.html">NumWisp</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>Manual</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html" class="active">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html">简体</a>
+            <a href="zh-Hant.html">繁體</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <div style="display:inline-flex; align-items:center; gap:16px;">
+            <img src="../images/app_icon.webp" alt="NumWisp" style="width:60px; height:60px; border-radius:14px;">
+            <div style="text-align:left;">
+                <h1>NumWisp</h1>
+                <p>How to Play</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+<section>
+    <div class="container">
+        <h2>App Info</h2>
+        <table class="info-table">
+            <tr><th>App Name</th><td>NumWisp</td></tr>
+            <tr><th>Version</th><td>1.0.0</td></tr>
+            <tr><th>Developer</th><td>Willee Project</td></tr>
+            <tr><th>Platform</th><td>Android</td></tr>
+        </table>
+        <p>NumWisp is a portrait-screen defense game. You summon <strong>wisps</strong> numbered 1–9, drag them onto each other, and hold the path with what awakens when two numbers make exactly 10.</p>
+        <ul>
+            <li>No sign-up, no login. It is a single-player game.</li>
+            <li><strong>You can play without an internet connection.</strong> The internet is used to send ads, usage statistics and error reports.</li>
+            <li>The language follows your device. English, Korean, Japanese and Chinese (Simplified and Traditional) are supported, and you can also pick one in Settings.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>1. Getting started</h2>
+        <p>The first time you tap <strong>Play</strong> on the home screen, a guide run opens. You summon, drag to merge and awaken, one step at a time. The last line, <strong>Play stage 1</strong>, takes you to your first run. You can leave with <strong>Skip</strong>, and see it again from <strong>Settings → Replay the guide</strong>.</p>
+        <p>After that it is <strong>Play</strong> → choose a stage → <strong>Play</strong> for that stage. Tapping a stage shows its three glow conditions and a picture of the map.</p>
+        <p>The home screen has <strong>Play</strong>, <strong>Daily run</strong>, <strong>Records</strong>, <strong>Codex</strong> and <strong>Orb shop</strong> buttons, and the gear at the top right is <strong>Settings</strong>. The Daily run, the Orb shop and cards open <strong>once you clear stage 1</strong>.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>2. Reading the play screen</h2>
+        <ul>
+            <li><strong>Top bar</strong>: <strong>lives</strong> (heart) and <strong>gold</strong> on the left; the current <strong>wave</strong>/total and pictures of the foes of the next wave in the middle; on the right the next <strong>boss</strong> with its locks and the number pair that suits it, and the <strong>pause</strong> button.</li>
+            <li><strong>Middle</strong>: foes enter at the top and follow the path to the exit at the bottom. You place wisps on the <strong>cells</strong> beside the path.</li>
+            <li><strong>Bottom bar</strong>: the dots on the left count toward the pair guarantee (section 8), <strong>×1·×2</strong> in the middle sets the speed, and the <strong>Summon</strong> button on the right shows the gold the next summon costs.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>3. How a run goes</h2>
+        <ul>
+            <li>A run has <strong>20 waves</strong>. A <strong>boss</strong> comes on waves 5, 10, 15 and 20.</li>
+            <li>You start with <strong>20 lives</strong>. A foe that reaches the exit costs 1 life (basic foe), 3 (elite) or 10 (boss). At 0 lives you are defeated.</li>
+            <li><strong>To clear a run you must defeat the final boss of wave 20.</strong> If the final boss gets through, you lose even with lives left.</li>
+            <li>You never lose just for taking too long.</li>
+            <li>Once all foes of a wave have appeared and the path is empty, the screen counts 3·2·1 and the next wave opens.</li>
+            <li>A run starts with three wisps and some gold. You get gold for defeating foes and for getting through waves.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>4. Summoning and merging</h2>
+        <p>Tapping <strong>Summon</strong> brings a wisp of 1–9 (rarely 0, section 6) into an empty cell. The cost goes up by 1 with each summon (30 at first, at most 100).</p>
+        <p><strong>Wisps do not attack on their own.</strong> Drag one onto something to merge. A preview shows the result before you let go.</p>
+        <table class="info-table">
+            <tr><th>You drop it where</th><th>Result</th></tr>
+            <tr><td>the two numbers add to less than 10</td><td>One wisp with the sum (2 + 4 → 6)</td></tr>
+            <tr><td>they add to exactly 10</td><td>One of the five below awakens, depending on the pair</td></tr>
+            <tr><td>they add to more than 10</td><td>They don't merge; it bounces back (✕)</td></tr>
+            <tr><td>an empty cell</td><td>It moves there</td></tr>
+        </table>
+        <table class="info-table">
+            <tr><th>Pair</th><th>Name</th><th>What it does</th><th>Good for</th></tr>
+            <tr><td>1&nbsp;+&nbsp;9</td><td><strong>Harpoon</strong></td><td>Strikes the foe at the front of the path hard. Higher ★ strikes several times</td><td>Armored foes</td></tr>
+            <tr><td>2&nbsp;+&nbsp;8</td><td><strong>Thundercloud</strong></td><td>Bounces between several foes and cuts shields hard (×3)</td><td>Shielded and hidden foes</td></tr>
+            <tr><td>3&nbsp;+&nbsp;7</td><td><strong>Firework</strong></td><td>Fires slowly but bursts wide where it lands</td><td>Crowds</td></tr>
+            <tr><td>4&nbsp;+&nbsp;6</td><td><strong>Frostbloom</strong></td><td>Deals light damage to every foe on the path and slows them</td><td>Fast and hidden foes</td></tr>
+            <tr><td>5&nbsp;+&nbsp;5</td><td><strong>Abacus</strong></td><td>Doesn't attack; gives gold every wave. With several, only the highest gives full gold and the rest give 50%</td><td>When you are short of gold</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>5. Stars and alt forms</h2>
+        <p>What awakens is ★1. Stars go <strong>up to ★3</strong>.</p>
+        <ul>
+            <li><strong>Merge two of a kind</strong>: two of the same name with the same number of ★ merge into one with one more ★.</li>
+            <li><strong>Fill the gauge</strong>: drop a leftover wisp (1–9) on an awakened one to fill its gauge (the small number at top left) by that number. ★1 → ★2 takes a total of 10, ★2 → ★3 takes 20. A number that goes over bounces back, and a ★3 takes no wisps.</li>
+        </ul>
+        <p>Merging <strong>two of the same ★3</strong> gives that kind's <strong>alt form</strong>. An alt form can't be merged further and takes no wisps.</p>
+        <table class="info-table">
+            <tr><th>Alt form</th><th>From</th><th>What it does</th></tr>
+            <tr><td><strong>Anchor</strong></td><td>Harpoon</td><td>Hits the front foe hard and drags it back along the path. Bosses are dragged half as far, and a foe can be dragged only once every 3 s</td></tr>
+            <tr><td><strong>Tempest</strong></td><td>Thundercloud</td><td>Splits the path into three zones and strikes every foe in the most crowded one; with many foes the damage is shared</td></tr>
+            <tr><td><strong>Volcano</strong></td><td>Firework</td><td>Bursts wide and keeps that spot burning for 3 s</td></tr>
+            <tr><td><strong>Glacier</strong></td><td>Frostbloom</td><td>Slows every foe and briefly freezes foes on the front half of the path (bosses for less time)</td></tr>
+            <tr><td><strong>Compass</strong></td><td>Abacus</td><td>Doesn't attack; gives the same gold as a ★3 Abacus and raises the damage of the cells above, below and beside it by 25%. Any Abacus alongside gives 50% gold</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>6. Embers and throwing</h2>
+        <p>An <strong>Ember</strong> is a 0 wisp. It is summoned rarely and doesn't attack on its own. It merges into anything except another 0 or a stone; the receiver keeps its number and ★ and gets <strong>Ember ×1</strong> (the small number at top right). Up to ×3, and each one adds 25% damage (Abacus: 25% gold).</p>
+        <p><strong>Throwing</strong>: <strong>drag anything from a cell onto the path</strong> and it bursts there, emptying the cell. Bigger numbers and more ★ burst harder; an Ember does no damage. Thrown things do not come back, and you get no gold back. Use it when the cells are full or to finish off the final boss.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>7. Foes</h2>
+        <table class="info-table">
+            <tr><th>Foe</th><th>Notes</th></tr>
+            <tr><td>Basic foe</td><td>The one you meet most</td></tr>
+            <tr><td>Fast foe</td><td>Arrives quickly but has less health</td></tr>
+            <tr><td>Armored foe (from stage 2)</td><td>Shrugs off weak hits. Harpoons work well</td></tr>
+            <tr><td>Shielded foe (from stage 3)</td><td>Loses its shield first. Thunderclouds work well</td></tr>
+            <tr><td>Hidden (from stage 4)</td><td>Shows up only when hit by a Thundercloud or Frostbloom. Other attacks can't reach it while hidden; once revealed, they can for 3 s</td></tr>
+            <tr><td>Swarm</td><td>Small and weak, but many</td></tr>
+            <tr><td>Elite (from stage 3)</td><td>Reddish. 4× health, 3× gold, costs 3 lives if it gets through</td></tr>
+        </table>
+        <p>The Codex shows the foes you have met and what works on them.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>8. Bosses and locks</h2>
+        <p>Bosses have the traits <strong>Fast, Armor, Shield or Caller</strong>, and the final boss has two.</p>
+        <p><strong>Locks.</strong> Bosses come with locks carved with 1–9. While locked, the boss takes <strong>22% less damage per lock</strong>.</p>
+        <ul>
+            <li><strong>To open one</strong>: drag a <strong>wisp that makes 10</strong> with the lock onto the boss. The wisp is used up. Embers and awakened ones can't be used.</li>
+            <li>Opening a lock gives 80 gold and stops the boss for 1 s. Then the matching pair acts: every Harpoon, Thundercloud or Firework on the board strikes once right away (damage ×5), a Frostbloom freezes every foe for 1.5 s, and an Abacus gives wave × 5 gold each. For example, you open a 7 lock with a 3 wisp, and then your Fireworks (3 + 7) strike.</li>
+            <li>Number of locks: stage 1 has 1 on the final boss only; stage 2 has 1, 1 and 2 on waves 10, 15 and 20; from stage 3 there are 1, 1, 2 and 3 on waves 5, 10, 15 and 20. Cards can change this.</li>
+            <li><strong>Green dot</strong>: wisps that can open the next boss's locks get a dot. Keep them.</li>
+            <li><strong>Pair help</strong>: if a boss with locks left is past half of the path and no wisp on the board can open them, your next summon brings the one for the first lock. The lock and a + show in the bottom bar.</li>
+            <li><strong>Pair guarantee</strong>: if 6 summons in a row don't make 10 with any wisp on the board, the next summon brings a number that does. The dots at the left of the bottom bar count them.</li>
+            <li>The Daily run has no pair help and no pair guarantee.</li>
+        </ul>
+        <p><strong>Boss gold.</strong> Each time a boss loses 10% of its max health you get gold. While it still has locks the gold builds up, and you get it all at once when the last lock opens.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>9. Cards</h2>
+        <p>You choose a card at the start of a run and after waves 3, 6, 9, 12 and 15. The run waits while you choose.</p>
+        <ul>
+            <li>Six cards appear. <strong>You choose one of the three face-up cards</strong>, and <strong>the foe takes one of the three face-down cards at random</strong>.</li>
+            <li><strong>A card the foe holds works in reverse.</strong></li>
+            <li>You and the foe each hold up to 3 cards. When your hand is full, tap a new card and then one of yours to swap, or tap <strong>Skip this time</strong>.</li>
+            <li>Cards held by either side won't appear again, and cards are gone when the run ends. The <strong>?</strong> in the card window shows help.</li>
+            <li>You start with 14 cards, and clearing stages adds more, 22 in all. Each card's effect is shown in the card window and the Codex.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>10. Maps, cells and stones</h2>
+        <table class="info-table">
+            <tr><th>Stages</th><th>Map</th><th>Cells</th></tr>
+            <tr><td>1–3</td><td>Zigzag</td><td>20 (stage 3 has 15)</td></tr>
+            <tr><td>4–7</td><td>Stairs</td><td>20 (stage 6 has 15)</td></tr>
+            <tr><td>8–10</td><td>Center Bend</td><td>20 (stage 9 has 15)</td></tr>
+        </table>
+        <p>On <strong>Center Bend</strong> the path is short, so foes get there quickly. On the <strong>Stairs</strong> map, <strong>stones</strong> appear in empty cells at the start of some waves (at most 4 on the board). Drop a wisp that makes 10 with a stone on it and both disappear. Anything else bounces.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>11. Stages and glows</h2>
+        <p>Clearing a stage opens the next one. Each stage has three <strong>glows</strong>. The first is <strong>Clear</strong>, the second <strong>Clear with at most 1 life lost</strong>, and the third depends on the stage. A lit glow stays lit, and you may light them in different runs. Lighting one for the first time gives extra orbs.</p>
+        <table class="info-table">
+            <tr><th>Stage</th><th>Third glow</th></tr>
+            <tr><td>1</td><td>Finish the final boss with a throw and clear</td></tr>
+            <tr><td>2</td><td>Open every boss lock and clear</td></tr>
+            <tr><td>3</td><td>Clear within 60 summons</td></tr>
+            <tr><td>4</td><td>Remove every stone and clear</td></tr>
+            <tr><td>5</td><td>Clear without Frostbloom</td></tr>
+            <tr><td>6</td><td>Clear within 66 summons</td></tr>
+            <tr><td>7</td><td>Remove every stone and clear</td></tr>
+            <tr><td>8</td><td>Clear without Harpoon</td></tr>
+            <tr><td>9</td><td>Clear without Firework</td></tr>
+            <tr><td>10</td><td>Clear within 75 summons</td></tr>
+        </table>
+        <p>During a run you can read the conditions in the pause window; whether they lit is shown on the result screen.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>12. Daily run</h2>
+        <ul>
+            <li>A new run opens every day, following your device's date and changing at midnight. On the same day everyone gets the same map, waves, and numbers in the same order.</li>
+            <li>Play it as often as you like; your best run of the day is kept (cleared first, then lives left, then fewer summons).</li>
+            <li>All 22 cards are in play. Nothing bought in the Orb shop applies, there is no pair guarantee or pair help, and no orbs or glows.</li>
+            <li>Finishing a run on consecutive days builds your <strong>days in a row</strong>. <strong>Share</strong> on the result screen sends your result.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>13. Results, Orb shop, records and Codex</h2>
+        <p>The <strong>result screen</strong> shows waves, lives and summons, a tip on why you lost, the glows you lit and anything newly unlocked. There is <strong>Next stage</strong> after a clear, and always <strong>Again</strong> and <strong>Home</strong>.</p>
+        <p><strong>Orb shop.</strong> Finishing a normal run (win or lose) gives orbs; clearing and higher stages give more. Spend them on <strong>Starting gold</strong> (+2 per step, 4 steps), <strong>Lives</strong> (+1, 2 steps), <strong>First summon cost</strong> (−1, 2 steps) and <strong>Throw damage</strong> (+10%, 3 steps). Purchases apply to normal runs only. You can shop from the home screen and the result screen.</p>
+        <p><strong>Records</strong>: highest stage, runs, clears, Daily run streaks and days, awakenings, and your best run for each stage.</p>
+        <p><strong>Codex</strong>: wisps, the five and their alt forms, foes, bosses, cards and rules. Things you haven't met are hidden and fill in as you meet them in runs. You can also open it from the pause window.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>14. Pause and Settings</h2>
+        <p>The pause button in the top bar, the back gesture, or leaving the app pauses the run. The pause window has <strong>Resume</strong>, <strong>Codex</strong>, <strong>Again</strong> and <strong>Home</strong>. <strong>A run in progress is not saved.</strong> If you go home or the app closes, that run is not kept.</p>
+        <p>Settings is the gear at the top right of the home screen.</p>
+        <table class="info-table">
+            <tr><th>Item</th><th>What it does</th></tr>
+            <tr><td>Sound effects</td><td>Turns sound effects on or off</td></tr>
+            <tr><td>Vibration</td><td>Turns vibration for big moments such as awakening, gaining a ★ or opening a lock on or off</td></tr>
+            <tr><td>Reduce effects</td><td>Tones down effects like shaking and flashing</td></tr>
+            <tr><td>Music</td><td>Turns music on or off (separate from sound effects)</td></tr>
+            <tr><td>Large numbers</td><td>Draws the numbers on wisps larger</td></tr>
+            <tr><td>Language</td><td>Follow the device language, or choose English, 日本語, 한국어, 简体中文 or 繁體中文</td></tr>
+            <tr><td>Privacy options</td><td>Change your ad consent. Shown only where consent is required (such as Europe)</td></tr>
+            <tr><td>Replay the guide</td><td>Plays the guide run again. It is not recorded</td></tr>
+            <tr><td>About</td><td>Version, <strong>How to play</strong>, <strong>Rate on Google Play</strong>, <strong>Privacy policy</strong>, <strong>Open-source licenses</strong>, <strong>More games</strong>, <strong>See all apps</strong></td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>15. Ads</h2>
+        <ul>
+            <li>Ads do not appear while a run is in progress, and there is nothing to buy.</li>
+            <li>A <strong>banner ad</strong> sits at the bottom of the home, stage select, records and Codex screens.</li>
+            <li>A <strong>full-screen ad</strong> appears now and then after you tap Next stage, Again or Home on the result screen. It can appear only after 20 minutes of run time, and then again only after more than 15 further minutes. It does not appear after the first result after opening the app, or after "Again" right after a defeat.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>16. Questions</h2>
+        <p><strong>Do my records stay when I change devices?</strong> If your device's Google backup (Android Auto Backup) is on, records and settings move to the new device. There is no account login or separate cloud save. Deleting the app without a backup removes your records. You may be asked for ad consent again on the new device.</p>
+        <p><strong>I left mid-run and nothing was recorded.</strong> Only finished runs are kept.</p>
+        <p><strong>How do I change the language?</strong> <strong>Settings → Language</strong>.</p>
+        <p><strong>There's no vibration.</strong> Check that <strong>Vibration</strong> is on in Settings and check your device's vibration setting. It only vibrates at big moments.</p>
+        <p><strong>I see "The screen is too small to play."</strong> Leave split screen or small-window mode and open the app full screen.</p>
+        <p><strong>How is my data handled?</strong> See the <a href="../privacy/en.html">Privacy Policy</a>.</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>17. Contact</h2>
+        <div class="contact-box">
+            <p><a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">Business Reg. No.: 157-05-00709 | E-Commerce Reg. No.: 2026-Hwaseong Dongtan-1057</p>
+    <p style="margin-top:8px;"><a href="/en/">Home</a> | <a href="../en.html">NumWisp</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Blog</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

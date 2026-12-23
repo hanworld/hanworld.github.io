@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png">
+    <title>NumWisp 玩法說明 - Willee Project</title>
+    <meta name="description" content="NumWisp 玩法說明 — NumWisp（數靈）是一款直向畫面的防禦遊戲。">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/numwisp/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="NumWisp 玩法說明 - Willee Project">
+    <meta property="og:description" content="NumWisp 玩法說明 — NumWisp（數靈）是一款直向畫面的防禦遊戲。">
+    <meta property="og:url" content="https://willee.net/apps/numwisp/manual/zh-Hant.html">
+    <meta property="og:image" content="https://willee.net/images/og_image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 40px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.4rem; margin-bottom: 16px; color: #1A365D; border-left: 4px solid #2EC4B6; padding-left: 12px; }
+        section h3 { font-size: 1.1rem; color: #1A365D; margin: 16px 0 8px; }
+        section p { margin-bottom: 12px; color: #64748B; }
+        section ul { padding-left: 20px; margin-bottom: 12px; }
+        section ul ul { margin: 6px 0 0; }
+        section li { margin-bottom: 6px; color: #64748B; font-size: 0.95rem; }
+        section li strong { color: #1A365D; }
+        code { white-space: pre-wrap; }
+
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        .info-table th, .info-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+        .info-table th { color: #1A365D; background: #F0FDFC; white-space: nowrap; }
+        .info-table td { color: #64748B; }
+
+        .share-example { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-family: Consolas, 'Courier New', monospace; color: #1A365D; line-height: 1.7; overflow-x: auto; }
+
+        .contact-box { background: #F0FDFC; border: 1px solid #2EC4B6; border-radius: 8px; padding: 20px; margin-top: 8px; }
+        .contact-box p { margin-bottom: 8px; }
+        .contact-box p:last-child { margin-bottom: 0; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/zh/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <a href="../zh.html">NumWisp</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>手冊</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html">日本語</a>
+            <a href="zh.html">简体</a>
+            <a href="zh-Hant.html" class="active">繁體</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <div style="display:inline-flex; align-items:center; gap:16px;">
+            <img src="../images/app_icon.webp" alt="NumWisp" style="width:60px; height:60px; border-radius:14px;">
+            <div style="text-align:left;">
+                <h1>NumWisp</h1>
+                <p>玩法說明</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+<section>
+    <div class="container">
+        <h2>關於應用程式</h2>
+        <table class="info-table">
+            <tr><th>應用程式名稱</th><td>NumWisp</td></tr>
+            <tr><th>版本</th><td>1.0.0</td></tr>
+            <tr><th>開發</th><td>Willee Project</td></tr>
+            <tr><th>支援平台</th><td>Android</td></tr>
+        </table>
+        <p>NumWisp（數靈）是一款直向畫面的防禦遊戲。召喚寫著 1~9 的<strong>數靈</strong>，拖動合併，當兩個數的和正好是 10 時會甦醒出特別的東西，用它們守住道路。</p>
+        <ul>
+            <li>無需註冊，無需登入。這是單人遊戲。</li>
+            <li><strong>沒有網路也能遊玩。</strong> 網路用於廣告、使用統計和錯誤回報。</li>
+            <li>語言跟隨系統。支援中文（簡體、繁體）、英語、日語和韓語，也可以在設定中選擇。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>1. 開始</h2>
+        <p>第一次在主頁點<strong>開始</strong>時，會開啟入門指引。依序體驗召喚、拖動合併和喚醒。最後一行的<strong>開始第1關</strong>會進入第一局。點<strong>跳過</strong>可以結束，之後可從<strong>設定 → 重看入門指引</strong>再看。</p>
+        <p>之後的順序是<strong>開始</strong> → 選擇關卡 → 該關卡的<strong>開始</strong>。點關卡會顯示三個光點條件和地圖縮圖。</p>
+        <p>主頁有<strong>開始</strong>、<strong>每日一局</strong>、<strong>紀錄</strong>、<strong>圖鑑</strong>、<strong>珠子商店</strong>按鈕，右上角齒輪是<strong>設定</strong>。每日一局、珠子商店和卡牌在<strong>過第1關後</strong>開放。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>2. 看懂遊戲畫面</h2>
+        <ul>
+            <li><strong>頂欄</strong>：左側是<strong>生命</strong>（愛心）和<strong>金幣</strong>，中間是目前<strong>波次</strong>/總數和下一波敵人的圖示，右側是下一個<strong>首領</strong>及其鎖、適合對付它的兩個數，以及<strong>暫停</strong>按鈕。</li>
+            <li><strong>中間</strong>：敵人從上方入口進入，沿路走向下方出口。把數靈放在路旁的<strong>格子</strong>裡。</li>
+            <li><strong>底欄</strong>：左側的點是距離配對保證的次數（第8節），中間<strong>×1·×2</strong>是遊戲速度，右側<strong>召喚</strong>按鈕上寫著本次召喚要花的金幣。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>3. 一局的流程</h2>
+        <ul>
+            <li>一局有 <strong>20 波</strong>。第 5、10、15、20 波會出現<strong>首領</strong>。</li>
+            <li>開局有 <strong>20 點生命</strong>。敵人走到出口時，常規敵減 1，精英減 3，首領減 10。生命歸零即失敗。</li>
+            <li><strong>要過關，必須擊敗第 20 波的最終首領。</strong> 最終首領走出去的話，即使還有生命也算失敗。</li>
+            <li>不會因為超時而失敗。</li>
+            <li>某一波的敵人全部出現且路上清空後，畫面倒數 3·2·1，下一波隨即開始。</li>
+            <li>開局帶著三個數靈和一些金幣。擊敗敵人、撐過波次都會得到金幣。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>4. 召喚與合併</h2>
+        <p>點<strong>召喚</strong>，1~9 的數靈（偶爾是 0，見第6節）會出現在空格子裡。每召喚一次價格加 1（起價 30，最高 100）。</p>
+        <p><strong>數靈單獨時不會攻擊。</strong> 把它拖到別的東西上合併。放開前會預覽結果。</p>
+        <table class="info-table">
+            <tr><th>放下後</th><th>結果</th></tr>
+            <tr><td>兩數之和小於 10</td><td>變成數字為兩數之和的一個數靈（2 + 4 → 6）</td></tr>
+            <tr><td>和正好是 10</td><td>按配對甦醒下面五個之一</td></tr>
+            <tr><td>和大於 10</td><td>不合併，彈回原處（✕）</td></tr>
+            <tr><td>空格子</td><td>移到那裡</td></tr>
+        </table>
+        <table class="info-table">
+            <tr><th>配對</th><th>名稱</th><th>作用</th><th>適合對付</th></tr>
+            <tr><td>1&nbsp;+&nbsp;9</td><td><strong>魚叉</strong></td><td>重刺路上最前面的一個敵人。★越高刺的次數越多</td><td>裝甲敵</td></tr>
+            <tr><td>2&nbsp;+&nbsp;8</td><td><strong>雷雲</strong></td><td>在多個敵人間連鎖攻擊，大幅削減護盾（×3）</td><td>護盾敵、隱身敵</td></tr>
+            <tr><td>3&nbsp;+&nbsp;7</td><td><strong>煙火</strong></td><td>發射較慢，但在落點大範圍爆開</td><td>成群敵人</td></tr>
+            <tr><td>4&nbsp;+&nbsp;6</td><td><strong>霜花</strong></td><td>對路上所有敵人造成輕微傷害並減速</td><td>快速敵、隱身敵</td></tr>
+            <tr><td>5&nbsp;+&nbsp;5</td><td><strong>算盤</strong></td><td>不攻擊，每波給金幣。有多個時只有最高的給全額，其餘給 50%</td><td>金幣不夠時</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>5. ★與另一形態</h2>
+        <p>甦醒出來的是 ★1。★最高到 <strong>★3</strong>。</p>
+        <ul>
+            <li><strong>合併兩個相同的</strong>：名稱和★數都相同的兩個合併，★多一顆。</li>
+            <li><strong>填刻度</strong>：把剩下的數靈（1~9）放到已甦醒的東西上，刻度（左上角的小數字）按它的數增加。★1 → ★2 需要總和 10，★2 → ★3 需要總和 20。超出的數會彈回，★3 不再接收數靈。</li>
+        </ul>
+        <p>把<strong>兩個相同的★3</strong>合併，會變成該種類的<strong>另一形態</strong>。另一形態不能再合併，也不接收數靈。</p>
+        <table class="info-table">
+            <tr><th>另一形態</th><th>原型</th><th>作用</th></tr>
+            <tr><td><strong>錨</strong></td><td>魚叉</td><td>重擊最前面的敵人並把它拉回路的後方。首領只被拉回一半，同一個敵人每 3 秒只會被拉一次</td></tr>
+            <tr><td><strong>雷雨</strong></td><td>雷雲</td><td>把路分成三段，攻擊敵人最多的那一段裡的所有敵人；敵人多時傷害分攤</td></tr>
+            <tr><td><strong>火山</strong></td><td>煙火</td><td>大範圍爆開，並讓那裡持續燃燒 3 秒</td></tr>
+            <tr><td><strong>冰川</strong></td><td>霜花</td><td>讓所有敵人減速，並讓路前半段的敵人短暫停住（首領更短）</td></tr>
+            <tr><td><strong>羅盤</strong></td><td>算盤</td><td>不攻擊，給與算盤★3相同的金幣，並讓上、下、左右格子的傷害提高 25%。同時在場的算盤金幣只給 50%</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>6. 火種與投擲</h2>
+        <p><strong>火種</strong>是 0 號數靈。很少召喚出來，單獨時不攻擊。除兩個 0 之間和石頭外，能與任何東西合併；接收的一方數字和★不變，並獲得<strong>火種 ×1</strong>（右上角的小數字）。最多 ×3，每個使傷害提高 25%（算盤為金幣 25%）。</p>
+        <p><strong>投擲</strong>：把格子裡的東西<strong>拖到路上</strong>，它會在那裡爆開，格子空出。數字越大、★越多，爆炸越強；火種沒有傷害。扔出的東西不會回來，也不返還金幣。格子滿了，或要收拾最終首領時使用。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>7. 敵人</h2>
+        <table class="info-table">
+            <tr><th>敵人</th><th>特點</th></tr>
+            <tr><td>常規敵</td><td>最常遇到的敵人</td></tr>
+            <tr><td>快速敵</td><td>來得快，但體力較少</td></tr>
+            <tr><td>裝甲敵（第2關起）</td><td>能擋住大部分弱小攻擊。魚叉很有效</td></tr>
+            <tr><td>護盾敵（第3關起）</td><td>先損失護盾。雷雲很有效</td></tr>
+            <tr><td>隱身敵（第4關起）</td><td>被雷雲或霜花擊中後才現身。隱身時其他攻擊打不到，現身後 3 秒內能打到</td></tr>
+            <tr><td>小群敵</td><td>又小又弱，但成群而來</td></tr>
+            <tr><td>精英（第3關起）</td><td>泛紅。體力 4 倍、金幣 3 倍，走出去減 3 點生命</td></tr>
+        </table>
+        <p>遇過的敵人和有效的攻擊可以在圖鑑裡再看。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>8. 首領與鎖</h2>
+        <p>首領帶有<strong>快速、裝甲、護盾、召集</strong>特性，最終首領同時帶兩種。</p>
+        <p><strong>鎖。</strong> 首領帶著刻有 1~9 的鎖而來。帶鎖期間，首領受到的傷害<strong>每把鎖減少 22%</strong>。</p>
+        <ul>
+            <li><strong>解法</strong>：把與鎖上的數<strong>湊成 10 的數靈</strong>拖到首領身上。數靈會消失。火種和已甦醒的東西不能用。</li>
+            <li>解開後獲得 80 金幣，首領停 1 秒。隨後對應配對發揮作用：魚叉、雷雲、煙火場上的全部立刻各重擊一次（傷害×5），霜花讓所有敵人停 1.5 秒，算盤每個給波次 × 5 的金幣。例如 7 號鎖用 3 號數靈解開，這時煙火（3 + 7）出手。</li>
+            <li>鎖的數量：第1關只有最終首領 1 把；第2關第 10、15、20 波為 1、1、2 把；第3關起第 5、10、15、20 波為 1、1、2、3 把。卡牌可能改變數量。</li>
+            <li><strong>綠點</strong>：能解開下一個首領之鎖的數靈會帶上點。先留著。</li>
+            <li><strong>配對幫助</strong>：帶鎖的首領走過一半路程而場上沒有能解鎖的數靈時，下一次召喚會給出能解開第一把鎖的數靈。底欄顯示那把鎖和＋。</li>
+            <li><strong>配對保證</strong>：如果連續 6 次召喚的數都無法與場上任何數靈湊成 10，下一次召喚會給出能湊成 10 的數。底欄左側的點表示次數。</li>
+            <li>每日一局裡沒有配對幫助和配對保證。</li>
+        </ul>
+        <p><strong>首領金幣。</strong> 首領每失去最大體力的 10%，就能獲得金幣。還有鎖時金幣會累積，全部解開後一次性拿到。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>9. 卡牌</h2>
+        <p>開局時以及第 3、6、9、12、15 波後選卡牌。選擇時遊戲暫停。</p>
+        <ul>
+            <li>出現 6 張。<strong>你從正面朝上的 3 張中選 1 張</strong>，<strong>敵人從背面朝上的 3 張中隨機選 1 張</strong>。</li>
+            <li><strong>敵人持有的卡牌效果相反。</strong></li>
+            <li>你和敵人最多各持 3 張。手牌滿時，先點要換的卡牌再點你的卡牌，或點<strong>本次不選</strong>。</li>
+            <li>雙方手中的卡牌不會再出現，這一局結束後卡牌消失。選擇畫面的 <strong>?</strong> 可查看說明。</li>
+            <li>起初為 14 張，過關後增加，共 22 張。每張卡牌的效果可在選擇畫面和圖鑑中查看。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>10. 地圖、格子與石頭</h2>
+        <table class="info-table">
+            <tr><th>關卡</th><th>地圖</th><th>格子</th></tr>
+            <tr><td>1~3</td><td>之字路</td><td>20（第3關為 15）</td></tr>
+            <tr><td>4~7</td><td>階梯</td><td>20（第6關為 15）</td></tr>
+            <tr><td>8~10</td><td>中央彎道</td><td>20（第9關為 15）</td></tr>
+        </table>
+        <p><strong>中央彎道</strong>路短，敵人很快就到。在<strong>階梯</strong>地圖上，某些波次開始時空格子裡會出現<strong>石頭</strong>（場上最多 4 個）。把與石頭上的數湊成 10 的數靈放上去，兩者一起消失。放別的東西會彈回。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>11. 關卡與光點</h2>
+        <p>過關後開放下一關。每一關有三個<strong>光點</strong>。第一個是<strong>過關</strong>，第二個是<strong>最多失去1條生命過關</strong>，第三個各關不同。點亮的光點不會熄滅，可以分別在不同的局裡點亮。首次點亮會多得珠子。</p>
+        <table class="info-table">
+            <tr><th>關卡</th><th>第三個光點</th></tr>
+            <tr><td>1</td><td>用投擲擊敗最終首領並過關</td></tr>
+            <tr><td>2</td><td>解開所有首領的鎖並過關</td></tr>
+            <tr><td>3</td><td>召喚60次以內過關</td></tr>
+            <tr><td>4</td><td>清除所有石頭並過關</td></tr>
+            <tr><td>5</td><td>不用霜花過關</td></tr>
+            <tr><td>6</td><td>召喚66次以內過關</td></tr>
+            <tr><td>7</td><td>清除所有石頭並過關</td></tr>
+            <tr><td>8</td><td>不用魚叉過關</td></tr>
+            <tr><td>9</td><td>不用煙火過關</td></tr>
+            <tr><td>10</td><td>召喚75次以內過關</td></tr>
+        </table>
+        <p>遊戲中可在暫停畫面查看條件，是否點亮則在結果畫面上看到。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>12. 每日一局</h2>
+        <ul>
+            <li>每天開放新的一局。日期以裝置日期為準，午夜更換。同一天裡，無論誰來玩，地圖、波次、召喚出的數和順序都相同。</li>
+            <li>想玩幾次都可以，保留當天最好的一局（依序比較是否過關、剩餘生命、召喚次數少者）。</li>
+            <li>使用全部 22 張卡牌。在珠子商店買的東西不生效，也沒有配對保證和配對幫助，且不給珠子和光點。</li>
+            <li>連續幾天玩到結束會累積<strong>連續天數</strong>。可用結果畫面上的<strong>分享</strong>傳送結果。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>13. 結果、珠子商店、紀錄與圖鑑</h2>
+        <p><strong>結果畫面</strong>顯示波次、生命、召喚次數、失敗原因的提示、點亮的光點和新解鎖內容。過關後有<strong>下一關</strong>，一直有<strong>再來一次</strong>和<strong>主頁</strong>。</p>
+        <p><strong>珠子商店。</strong> 玩完一局一般局（不論勝負）都會獲得珠子，過關和關卡越高獲得越多。可購買<strong>初始金幣</strong>（每檔 +2，共 4 檔）、<strong>生命</strong>（+1，2 檔）、<strong>首次召喚價格</strong>（−1，2 檔）、<strong>投擲傷害</strong>（+10%，3 檔）。購買內容只對一般局生效。可在主頁和結果畫面使用商店。</p>
+        <p><strong>紀錄</strong>：最高關卡、遊戲局數、通關次數、每日一局的連續天數與天數、喚醒次數、各關卡最佳。</p>
+        <p><strong>圖鑑</strong>：可查看數靈、五種及另一形態、敵人、首領、卡牌和規則。還沒遇到的內容會被遮住，遇到後顯示。暫停畫面也可以開啟。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>14. 暫停與設定</h2>
+        <p>點頂欄的暫停按鈕、返回手勢或離開應用程式都會暫停。暫停畫面有<strong>繼續</strong>、<strong>圖鑑</strong>、<strong>再來一次</strong>和<strong>主頁</strong>。<strong>進行中的一局不會儲存。</strong> 回到主頁或應用程式關閉後，這一局不會保留。</p>
+        <p>設定在主頁右上角的齒輪。</p>
+        <table class="info-table">
+            <tr><th>項目</th><th>內容</th></tr>
+            <tr><td>音效</td><td>開啟或關閉音效</td></tr>
+            <tr><td>震動</td><td>開啟或關閉甦醒、★提升、解鎖等重要時刻的震動</td></tr>
+            <tr><td>減少特效</td><td>減少晃動、閃爍等特效</td></tr>
+            <tr><td>音樂</td><td>開啟或關閉音樂（與音效分開）</td></tr>
+            <tr><td>大號數字</td><td>把數靈上的數字顯示得更大</td></tr>
+            <tr><td>語言</td><td>跟隨系統，或選擇 English、日本語、한국어、简体中文、繁體中文</td></tr>
+            <tr><td>隱私權選項</td><td>變更廣告同意設定。僅在需要同意的地區（如歐洲）顯示</td></tr>
+            <tr><td>重看入門指引</td><td>再玩一次指引，不記錄</td></tr>
+            <tr><td>關於</td><td>版本、<strong>玩法說明</strong>、<strong>在 Google Play 上評分</strong>、<strong>隱私權政策</strong>、<strong>開放原始碼授權</strong>、<strong>更多遊戲</strong>、<strong>查看全部應用程式</strong></td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>15. 廣告</h2>
+        <ul>
+            <li>一局進行中不會跳出廣告，也沒有任何付費項目。</li>
+            <li>主頁、關卡選擇、紀錄、圖鑑畫面最下方有一條<strong>橫幅廣告</strong>。</li>
+            <li><strong>全螢幕廣告</strong>在結果畫面點下一關、再來一次或主頁後偶爾出現。遊戲時長達到 20 分鐘後才會出現，之後要再玩超過 15 分鐘才會再次出現。開啟應用程式後的第一個結果，以及剛失敗後點<strong>再來一次</strong>之後不會出現。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>16. 常見問題</h2>
+        <p><strong>換手機後紀錄還在嗎？</strong> 如果裝置的 Google 備份（Android 自動備份）已開啟，紀錄和設定會帶到新裝置。沒有帳號登入或單獨的雲端存檔。沒有備份就解除安裝應用程式，紀錄會消失。新裝置上可能會再次詢問廣告同意。</p>
+        <p><strong>中途退出後沒有紀錄。</strong> 只保留玩到結束的局。</p>
+        <p><strong>想換語言。</strong> 在<strong>設定 → 語言</strong>中選擇。</p>
+        <p><strong>沒有震動。</strong> 請確認設定裡的<strong>震動</strong>已開啟，並檢查裝置的震動設定。只在重要時刻震動。</p>
+        <p><strong>出現「螢幕太小，無法遊戲。」</strong> 請退出分割畫面或小視窗，全螢幕開啟應用程式。</p>
+        <p><strong>個人資料如何處理？</strong> 請見<a href="../privacy/zh-Hant.html">隱私權政策</a>。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>17. 聯絡我們</h2>
+        <div class="contact-box">
+            <p><a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">營業執照號: 157-05-00709 | 電商經營許可證號: 第2026-華城東灘-1057號</p>
+    <p style="margin-top:8px;"><a href="/zh/">首頁</a> | <a href="../zh.html">NumWisp</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>部落格</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>

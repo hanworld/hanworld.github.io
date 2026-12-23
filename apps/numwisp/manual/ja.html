@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png">
+    <title>NumWisp 遊び方 - Willee Project</title>
+    <meta name="description" content="NumWisp 遊び方 — NumWisp（ナムウィスプ）は、縦画面で遊ぶディフェンスゲームです。">
+    <meta name="theme-color" content="#122847">
+    <link rel="canonical" href="https://willee.net/apps/numwisp/manual/ja.html">
+    <link rel="alternate" hreflang="ko" href="https://willee.net/apps/numwisp/manual/ko.html">
+    <link rel="alternate" hreflang="en" href="https://willee.net/apps/numwisp/manual/en.html">
+    <link rel="alternate" hreflang="ja" href="https://willee.net/apps/numwisp/manual/ja.html">
+    <link rel="alternate" hreflang="zh" href="https://willee.net/apps/numwisp/manual/zh.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://willee.net/apps/numwisp/manual/zh-Hant.html">
+    <link rel="alternate" hreflang="x-default" href="https://willee.net/apps/numwisp/manual/en.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Willee Project">
+    <meta property="og:title" content="NumWisp 遊び方 - Willee Project">
+    <meta property="og:description" content="NumWisp 遊び方 — NumWisp（ナムウィスプ）は、縦画面で遊ぶディフェンスゲームです。">
+    <meta property="og:url" content="https://willee.net/apps/numwisp/manual/ja.html">
+    <meta property="og:image" content="https://willee.net/images/og_image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        /* 윌리 프로젝트 색상 팔레트
+           민트: #2EC4B6 | 다크민트: #1D7A5F | 네이비: #1A365D
+           화이트: #FFFFFF | 골드: #D4AF37 | 라이트민트: #F0FDFC */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1A365D; line-height: 1.6; }
+        a { color: #2EC4B6; text-decoration: none; }
+        a:hover { color: #1D7A5F; text-decoration: underline; }
+
+        header { background: #1A365D; color: #fff; padding: 48px 24px; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 4px; }
+        header p { color: #94A3B8; }
+        .breadcrumb { position: sticky; top: 0; z-index: 100; background: #122847; padding: 10px 24px; font-size: 0.9rem; color: #94A3B8; }
+        .breadcrumb a { color: #2EC4B6; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb .container { display: flex; align-items: center; justify-content: space-between; }
+        .lang-switch { display: flex; gap: 8px; }
+        .lang-switch a { color: #94A3B8; font-size: 0.85rem; }
+        .lang-switch a:hover { color: #D4AF37; text-decoration: none; }
+        .lang-switch a.active { color: #2EC4B6; font-weight: bold; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        section { padding: 40px 24px; }
+        section:nth-child(even) { background: #F0FDFC; }
+        section h2 { font-size: 1.4rem; margin-bottom: 16px; color: #1A365D; border-left: 4px solid #2EC4B6; padding-left: 12px; }
+        section h3 { font-size: 1.1rem; color: #1A365D; margin: 16px 0 8px; }
+        section p { margin-bottom: 12px; color: #64748B; }
+        section ul { padding-left: 20px; margin-bottom: 12px; }
+        section ul ul { margin: 6px 0 0; }
+        section li { margin-bottom: 6px; color: #64748B; font-size: 0.95rem; }
+        section li strong { color: #1A365D; }
+        code { white-space: pre-wrap; }
+
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+        .info-table th, .info-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+        .info-table th { color: #1A365D; background: #F0FDFC; white-space: nowrap; }
+        .info-table td { color: #64748B; }
+
+        .share-example { background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-family: Consolas, 'Courier New', monospace; color: #1A365D; line-height: 1.7; overflow-x: auto; }
+
+        .contact-box { background: #F0FDFC; border: 1px solid #2EC4B6; border-radius: 8px; padding: 20px; margin-top: 8px; }
+        .contact-box p { margin-bottom: 8px; }
+        .contact-box p:last-child { margin-bottom: 0; }
+
+        .screenshot-gallery { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; -webkit-overflow-scrolling: touch; }
+        .screenshot-gallery img { height: 400px; border-radius: 12px; border: 1px solid #E2E8F0; flex-shrink: 0; }
+
+        footer { background: #1A365D; color: #94A3B8; text-align: center; padding: 24px; font-size: 0.9rem; }
+        footer a { color: #2EC4B6; }
+        footer a:hover { color: #D4AF37; }
+    </style>
+    <link rel="stylesheet" href="/fonts/pretendard-jp.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+<nav class="breadcrumb">
+    <div class="container">
+        <div style="display:flex;align-items:center;">
+            <a href="/ja/" style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Willee Project</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <a href="../ja.html">NumWisp</a>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin:0 8px;vertical-align:middle;"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            <span>マニュアル</span>
+        </div>
+        <div class="lang-switch">
+            <a href="ko.html">한국어</a>
+            <a href="en.html">EN</a>
+            <a href="ja.html" class="active">日本語</a>
+            <a href="zh.html">简体</a>
+            <a href="zh-Hant.html">繁體</a>
+        </div>
+    </div>
+</nav>
+
+<header>
+    <div class="container">
+        <div style="display:inline-flex; align-items:center; gap:16px;">
+            <img src="../images/app_icon.webp" alt="NumWisp" style="width:60px; height:60px; border-radius:14px;">
+            <div style="text-align:left;">
+                <h1>NumWisp</h1>
+                <p>遊び方</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+<section>
+    <div class="container">
+        <h2>アプリについて</h2>
+        <table class="info-table">
+            <tr><th>アプリ名</th><td>NumWisp</td></tr>
+            <tr><th>バージョン</th><td>1.0.0</td></tr>
+            <tr><th>開発</th><td>Willee Project</td></tr>
+            <tr><th>対応プラットフォーム</th><td>Android</td></tr>
+        </table>
+        <p>NumWisp（ナムウィスプ）は、縦画面で遊ぶディフェンスゲームです。1〜9の<strong>ウィスプ</strong>を召喚してドラッグで合わせ、2つの数の合計がちょうど10になると目覚めるもので道を守ります。</p>
+        <ul>
+            <li>アカウント登録もログインもありません。ひとりで遊ぶゲームです。</li>
+            <li><strong>インターネットがなくてもゲームは遊べます。</strong> インターネットは広告と、利用統計・エラー報告の送信に使います。</li>
+            <li>言語は端末の設定に従います。日本語・英語・韓国語・中国語（簡体字・繁体字）に対応していて、設定で選ぶこともできます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>1. はじめに</h2>
+        <p>ホームで初めて<strong>プレイ</strong>を押すと、ガイドのプレイが開きます。召喚、ドラッグで合わせる、目覚めさせる、を順番にためします。最後の行の<strong>ステージ1をプレイ</strong>で最初のプレイに入ります。<strong>スキップ</strong>で終えることができ、<strong>設定 → ガイドをもう一度見る</strong>でまた見られます。</p>
+        <p>その後は、<strong>プレイ</strong> → ステージを選ぶ → 選んだステージの<strong>プレイ</strong>の順です。ステージを押すと、明かりの条件3つとマップの絵が出ます。</p>
+        <p>ホームには<strong>プレイ</strong>、<strong>デイリープレイ</strong>、<strong>記録</strong>、<strong>図鑑</strong>、<strong>玉の店</strong>のボタンがあり、右上の歯車が<strong>設定</strong>です。デイリープレイ、玉の店、カードは<strong>ステージ1をクリアすると</strong>解放されます。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>2. プレイ画面の見方</h2>
+        <ul>
+            <li><strong>上の帯</strong>：左に<strong>ライフ</strong>（ハート）と<strong>金貨</strong>、中央に今の<strong>ウェーブ</strong>/全体と次のウェーブの敵の絵、右に次の<strong>ボス</strong>とその錠、そのボスに合う2つの数、<strong>一時停止</strong>ボタンがあります。</li>
+            <li><strong>中央</strong>：敵は上の入口から来て、道に沿って下の出口へ向かいます。道のそばの<strong>マス</strong>にウィスプを置きます。</li>
+            <li><strong>下の帯</strong>：左の点はペア保証までの回数（8章）、中央の<strong>×1・×2</strong>はプレイの速さ、右の<strong>召喚</strong>ボタンには今の召喚にかかる金貨が出ます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>3. プレイの流れ</h2>
+        <ul>
+            <li>1回のプレイは<strong>20ウェーブ</strong>です。5・10・15・20ウェーブに<strong>ボス</strong>が来ます。</li>
+            <li><strong>ライフ20</strong>で始まります。敵が出口に着くと、通常敵は1、エリートは3、ボスは10減ります。ライフが0になると敗北です。</li>
+            <li><strong>クリアするには20ウェーブの最後のボスを倒す必要があります。</strong> 最後のボスが抜けると、ライフが残っていても敗北です。</li>
+            <li>時間内に倒せなくても、それだけで負けることはありません。</li>
+            <li>ウェーブの敵がすべて出て道が空くと、画面に3・2・1と数えて次のウェーブが始まります。</li>
+            <li>プレイはウィスプ3つと金貨を持って始まります。敵を倒し、ウェーブを越えるたびに金貨をもらえます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>4. 召喚と合わせる</h2>
+        <p><strong>召喚</strong>を押すと、1〜9のウィスプ（まれに0、6章）が空いたマスに出ます。召喚するたびにコストが1ずつ上がります（最初は30、最大100）。</p>
+        <p><strong>ウィスプは単独では攻撃しません。</strong> ドラッグしてほかのものの上に置いて合わせます。置く前に結果が表示されます。</p>
+        <table class="info-table">
+            <tr><th>置くと</th><th>結果</th></tr>
+            <tr><td>2つの数の合計が10より小さい</td><td>その合計のウィスプ1つになる（2 + 4 → 6）</td></tr>
+            <tr><td>合計がちょうど10</td><td>ペアによって下の5つのどれかが目覚める</td></tr>
+            <tr><td>合計が10を超える</td><td>合わさらず、はじかれる（✕）</td></tr>
+            <tr><td>空いたマス</td><td>そこへ移る</td></tr>
+        </table>
+        <table class="info-table">
+            <tr><th>ペア</th><th>名前</th><th>はたらき</th><th>向いている場面</th></tr>
+            <tr><td>1&nbsp;+&nbsp;9</td><td><strong>モリ</strong></td><td>道の先頭の敵1体を強く突く。★が上がると何度も突く</td><td>装甲敵</td></tr>
+            <tr><td>2&nbsp;+&nbsp;8</td><td><strong>雷雲</strong></td><td>複数の敵に連鎖して攻撃し、シールドを大きく削る（×3）</td><td>シールド敵、隠れ敵</td></tr>
+            <tr><td>3&nbsp;+&nbsp;7</td><td><strong>花火</strong></td><td>発射は遅いが、落ちた所で広く破裂する</td><td>群れ</td></tr>
+            <tr><td>4&nbsp;+&nbsp;6</td><td><strong>霜花</strong></td><td>道の上のすべての敵に弱いダメージを与え、遅くする</td><td>高速敵、隠れ敵</td></tr>
+            <tr><td>5&nbsp;+&nbsp;5</td><td><strong>そろばん</strong></td><td>攻撃せず、ウェーブごとに金貨をくれる。複数あると、いちばん高い1つだけが全額で、残りは50%</td><td>金貨が足りないとき</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>5. ★と別の姿</h2>
+        <p>目覚めたものは★1です。★は<strong>★3まで</strong>上がります。</p>
+        <ul>
+            <li><strong>同じ2つを合わせる</strong>：同じ名前で★の数も同じ2つを合わせると、★が1つ増えます。</li>
+            <li><strong>ゲージをためる</strong>：残ったウィスプ（1〜9）を目覚めたものの上に置くと、その数だけゲージ（左上の小さな数）がたまります。★1 → ★2は合計10、★2 → ★3は合計20が必要です。超える数ははじかれ、★3はウィスプを受け付けません。</li>
+        </ul>
+        <p><strong>同じ★3を2つ</strong>合わせると、その種類の<strong>別の姿</strong>になります。別の姿はこれ以上合わせられず、ウィスプも受け付けません。</p>
+        <table class="info-table">
+            <tr><th>別の姿</th><th>もと</th><th>はたらき</th></tr>
+            <tr><td><strong>錨</strong></td><td>モリ</td><td>先頭の敵を強く打ち、道の後ろへ引き戻す。ボスは半分だけ戻され、同じ敵は3秒に1回だけ引き戻される</td></tr>
+            <tr><td><strong>雷雨</strong></td><td>雷雲</td><td>道を3つの区域に分け、敵がいちばん多い区域の敵をすべて攻撃する。敵が多いとダメージは分け合われる</td></tr>
+            <tr><td><strong>火山</strong></td><td>花火</td><td>広く破裂し、その場所を3秒間燃やし続ける</td></tr>
+            <tr><td><strong>氷河</strong></td><td>霜花</td><td>すべての敵を遅くし、道の前半分の敵を少しのあいだ止める（ボスはより短い）</td></tr>
+            <tr><td><strong>羅針盤</strong></td><td>そろばん</td><td>攻撃せず、そろばん★3と同じ金貨をくれる。上・下・左右のマスのダメージを25%上げる。一緒にあるそろばんの金貨は50%</td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>6. 火種と投げ</h2>
+        <p><strong>火種</strong>は0のウィスプです。まれに召喚され、単独では攻撃しません。0どうしと石以外なら何にでも合わせられ、受けた側は数と★がそのままで<strong>火種 ×1</strong>（右上の小さな数）が付きます。×3までで、1つにつきダメージが25%増えます（そろばんは金貨25%）。</p>
+        <p><strong>投げ</strong>：マスにあるものを<strong>道へドラッグすると</strong>、その場で破裂してマスが空きます。数が大きく★が多いほど強く破裂し、火種はダメージがありません。投げたものは戻らず、金貨も返りません。マスがいっぱいのときや、最後のボスを仕上げるときに使います。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>7. 敵</h2>
+        <table class="info-table">
+            <tr><th>敵</th><th>特徴</th></tr>
+            <tr><td>通常敵</td><td>いちばんよく出会う敵</td></tr>
+            <tr><td>高速敵</td><td>速く来るが体力は少なめ</td></tr>
+            <tr><td>装甲敵（ステージ2から）</td><td>弱い攻撃をほとんど防ぐ。モリがよく効く</td></tr>
+            <tr><td>シールド敵（ステージ3から）</td><td>シールドから先に削れる。雷雲がよく効く</td></tr>
+            <tr><td>隠れ敵（ステージ4から）</td><td>雷雲か霜花に当たると姿を現す。隠れている間はほかの攻撃が届かず、一度現れると3秒間は届く</td></tr>
+            <tr><td>群れ敵</td><td>小さくて弱いが、まとめて来る</td></tr>
+            <tr><td>エリート（ステージ3から）</td><td>赤みがかっている。体力4倍、金貨3倍、抜けるとライフ3</td></tr>
+        </table>
+        <p>出会った敵とよく効く攻撃は図鑑で見直せます。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>8. ボスと錠</h2>
+        <p>ボスは<strong>高速・装甲・シールド・呼び寄せ</strong>の特性を持ち、最後のボスは2つを合わせ持ちます。</p>
+        <p><strong>錠。</strong> ボスは1〜9を刻んだ錠をつけて来ます。錠がある間、ボスが受けるダメージは<strong>1つにつき22%</strong>減ります。</p>
+        <ul>
+            <li><strong>外し方</strong>：錠の数と<strong>合わせて10になるウィスプ</strong>をボスの上にドラッグします。ウィスプは消えます。火種と目覚めたものは使えません。</li>
+            <li>外すと金貨80を受け取り、ボスが1秒止まります。そしてその2つの数のものがはたらきます。モリ・雷雲・花火は盤面のものがすべてすぐに1回ずつ強く攻撃し（ダメージ×5）、霜花はすべての敵を1.5秒止め、そろばんは1つにつきウェーブ × 5の金貨をくれます。たとえば7の錠は3のウィスプで外し、そのとき花火（3 + 7）が攻撃します。</li>
+            <li>錠の数：ステージ1は最後のボスに1つだけ、ステージ2は10・15・20ウェーブに1・1・2つ、ステージ3からは5・10・15・20ウェーブに 1・1・2・3つです。カードによって変わることがあります。</li>
+            <li><strong>緑の点</strong>：次のボスの錠を外せるウィスプに点がつきます。残しておきましょう。</li>
+            <li><strong>ペアの助け</strong>：錠が残ったボスが道の半分を過ぎても外せるウィスプが盤面にないと、次の召喚で先頭の錠を外すウィスプが出ます。下の帯に錠と＋が表示されます。</li>
+            <li><strong>ペア保証</strong>：召喚した数が6回続けて盤面のどのウィスプとも10にならないと、次の召喚では10になる数が出ます。下の帯の左の点がその回数です。</li>
+            <li>デイリープレイには、ペアの助けもペア保証もありません。</li>
+        </ul>
+        <p><strong>ボスの金貨。</strong> ボスが最大体力の10%を失うたびに金貨がもらえます。錠が残っている間はたまっていき、すべて外すとまとめて受け取れます。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>9. カード</h2>
+        <p>プレイの開始時と、ウェーブ3・6・9・12・15のあとにカードを選びます。選んでいる間、プレイは止まります。</p>
+        <ul>
+            <li>6枚が出ます。<strong>表向きの3枚から自分が1枚</strong>を選び、<strong>敵は裏向きの3枚からランダムに1枚</strong>を選びます。</li>
+            <li><strong>敵が持つカードは効果が逆になります。</strong></li>
+            <li>自分と敵は3枚まで持てます。手札がいっぱいのときは、入れ替えるカードを押してから自分のカードを押すか、<strong>今回は選ばない</strong>を押します。</li>
+            <li>どちらかの手札にあるカードは再び出ず、カードはプレイが終わると消えます。選ぶ画面の<strong>?</strong>でヘルプが見られます。</li>
+            <li>最初は14枚で始まり、ステージをクリアすると増えて全部で22枚になります。各カードの効果は選ぶ画面と図鑑で確認できます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>10. マップとマス、石</h2>
+        <table class="info-table">
+            <tr><th>ステージ</th><th>マップ</th><th>マス</th></tr>
+            <tr><td>1〜3</td><td>ジグザグ</td><td>20（ステージ3は15）</td></tr>
+            <tr><td>4〜7</td><td>階段</td><td>20（ステージ6は15）</td></tr>
+            <tr><td>8〜10</td><td>中央カーブ</td><td>20（ステージ9は15）</td></tr>
+        </table>
+        <p><strong>中央カーブ</strong>は道が短く、敵が早く着きます。<strong>階段</strong>マップでは、いくつかのウェーブの始めに空いたマスへ<strong>石</strong>が現れます（盤面に最大4個）。石の数と合わせて10になるウィスプを置くと、どちらも消えます。ほかのものを置くと、はじかれます。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>11. ステージと明かり</h2>
+        <p>ステージをクリアすると次が解放されます。ステージごとに<strong>明かり</strong>が3つあります。1つ目は<strong>クリア</strong>、2つ目は<strong>失うライフ1つまででクリア</strong>、3つ目はステージごとにちがいます。ともした明かりは消えず、別々のプレイでともしてもかまいません。初めてともすと玉が追加でもらえます。</p>
+        <table class="info-table">
+            <tr><th>ステージ</th><th>3つ目の明かり</th></tr>
+            <tr><td>1</td><td>投げで最後のボスを倒してクリア</td></tr>
+            <tr><td>2</td><td>ボスの錠をすべて外してクリア</td></tr>
+            <tr><td>3</td><td>召喚60回以内でクリア</td></tr>
+            <tr><td>4</td><td>石をすべてどかしてクリア</td></tr>
+            <tr><td>5</td><td>霜花なしでクリア</td></tr>
+            <tr><td>6</td><td>召喚66回以内でクリア</td></tr>
+            <tr><td>7</td><td>石をすべてどかしてクリア</td></tr>
+            <tr><td>8</td><td>モリなしでクリア</td></tr>
+            <tr><td>9</td><td>花火なしでクリア</td></tr>
+            <tr><td>10</td><td>召喚75回以内でクリア</td></tr>
+        </table>
+        <p>条件はプレイ中なら一時停止の画面で確認でき、ともったかどうかは結果画面で分かります。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>12. デイリープレイ</h2>
+        <ul>
+            <li>毎日ひとつ新しいプレイが用意されます。日付は端末の日付に従い、0時に変わります。同じ日なら、だれが遊んでもマップもウェーブも、召喚される数と順番も同じです。</li>
+            <li>何度でも遊べて、その日のいちばん良い結果が残ります（クリア、残りライフ、召喚の少なさの順で比べます）。</li>
+            <li>カードは22枚すべてを使います。玉の店で買ったものは効かず、ペア保証とペアの助けもありません。玉と明かりはもらえません。</li>
+            <li>遊び終えた日が続くと<strong>連続日数</strong>が増えます。結果画面の<strong>共有する</strong>で結果を送れます。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>13. 結果、玉の店、記録、図鑑</h2>
+        <p><strong>結果画面</strong>には、ウェーブ・ライフ・召喚と、負けた理由のひとこと、ともった明かり、新たに解放されたものが出ます。クリアなら<strong>次のステージ</strong>、いつでも<strong>もう一度</strong>と<strong>ホーム</strong>があります。</p>
+        <p><strong>玉の店。</strong> 通常のプレイを最後まで遊ぶと（勝っても負けても）玉がもらえます。クリアや高いステージほど多くもらえます。玉で<strong>初期金貨</strong>（1段階で+2、4段階）、<strong>ライフ</strong>（+1、2段階）、<strong>最初の召喚コスト</strong>（−1、2段階）、<strong>投げダメージ</strong>（+10%、3段階）を買えます。買ったものは通常のプレイだけに効きます。店はホームと結果画面で使えます。</p>
+        <p><strong>記録</strong>：最高ステージ、プレイ回数、クリア回数、デイリープレイの連続日数と日数、目覚めさせた数、ステージごとのベスト。</p>
+        <p><strong>図鑑</strong>：ウィスプ、5つと別の姿、敵、ボス、カード、ルールを見られます。まだ出会っていないものは隠れていて、プレイで出会うと埋まります。一時停止の画面からも開けます。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>14. 一時停止と設定</h2>
+        <p>上の帯の一時停止ボタン、戻る操作、アプリを離れることでプレイは止まります。一時停止の画面には<strong>再開</strong>、<strong>図鑑</strong>、<strong>もう一度</strong>、<strong>ホーム</strong>があります。<strong>プレイ途中の状態は保存されません。</strong> ホームに戻ったりアプリが終了したりすると、そのプレイは残りません。</p>
+        <p>設定はホーム右上の歯車です。</p>
+        <table class="info-table">
+            <tr><th>項目</th><th>内容</th></tr>
+            <tr><td>効果音</td><td>効果音をオン・オフします</td></tr>
+            <tr><td>バイブレーション</td><td>目覚め、★が上がる、錠を外すなどの大事な場面の振動をオン・オフします</td></tr>
+            <tr><td>エフェクトを減らす</td><td>揺れや点滅などの演出を控えめにします</td></tr>
+            <tr><td>音楽</td><td>音楽をオン・オフします（効果音とは別）</td></tr>
+            <tr><td>大きな数字</td><td>ウィスプの数字を大きく表示します</td></tr>
+            <tr><td>言語</td><td>端末の言語に従うか、English・日本語・한국어・简体中文・繁體中文から選びます</td></tr>
+            <tr><td>プライバシー設定</td><td>広告の同意を変更します。同意が必要な地域（ヨーロッパなど）でのみ表示されます</td></tr>
+            <tr><td>ガイドをもう一度見る</td><td>ガイドのプレイをもう一度します。記録には残りません</td></tr>
+            <tr><td>このアプリについて</td><td>バージョン、<strong>遊び方</strong>、<strong>Google Playで評価する</strong>、<strong>プライバシーポリシー</strong>、<strong>オープンソースライセンス</strong>、<strong>ほかのゲーム</strong>、<strong>すべてのアプリを見る</strong></td></tr>
+        </table>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>15. 広告</h2>
+        <ul>
+            <li>プレイの途中で広告を表示することはなく、課金するものもありません。</li>
+            <li>ホーム、ステージ選択、記録、図鑑の画面のいちばん下に<strong>バナー広告</strong>が1本入ります。</li>
+            <li><strong>全画面広告</strong>は、結果画面で次のステージ・もう一度・ホームを押したあとに、ときどき出ます。プレイした時間が20分になってから出ることがあり、その後はさらに15分より長く遊ぶまで出ません。アプリを開いてから最初の結果と、負けた直後の<strong>もう一度</strong>のあとには出ません。</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>16. よくある質問</h2>
+        <p><strong>機種を変えても記録は残りますか。</strong> 端末のGoogleバックアップ（Androidの自動バックアップ）がオンなら、記録と設定が新しい端末に移ります。アカウントのログインや別のクラウド保存はありません。バックアップなしでアプリを削除すると記録は消えます。新しい端末では広告の同意をもう一度たずねることがあります。</p>
+        <p><strong>途中でやめたら記録がありません。</strong> 最後まで遊んだプレイだけが残ります。</p>
+        <p><strong>言語を変えたいです。</strong> <strong>設定 → 言語</strong>で選びます。</p>
+        <p><strong>振動しません。</strong> 設定の<strong>バイブレーション</strong>がオンか、端末の振動設定を確認してください。大事な場面でだけ振動します。</p>
+        <p><strong>「画面が小さすぎてプレイできません。」と出ます。</strong> 分割画面や小さなウィンドウをやめて、全画面で開いてください。</p>
+        <p><strong>個人情報はどう扱われますか。</strong> <a href="../privacy/ja.html">プライバシーポリシー</a>をご覧ください。</p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>17. お問い合わせ</h2>
+        <div class="contact-box">
+            <p><a href="mailto:hanworld@willee.net">hanworld@willee.net</a></p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Willee Project. All rights reserved.</p>
+    <p style="margin-top:8px;">事業者登録番号: 157-05-00709 | 通信販売業届出番号: 第2026-華城東灘-1057号</p>
+    <p style="margin-top:8px;"><a href="/ja/">ホーム</a> | <a href="../ja.html">NumWisp</a> | <a href="https://willeeproject.tistory.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(2px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>ブログ</a> | <a href="https://www.youtube.com/@WiLog1202" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;vertical-align:text-bottom;transform:translateY(1px);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001a2.75 2.75 0 0 0-1.94-1.94C18.12 5.5 12 5.5 12 5.5s-6.12 0-7.86.56a2.75 2.75 0 0 0-1.94 1.94A28.8 28.8 0 0 0 1.5 12a28.8 28.8 0 0 0 .7 3.999 2.75 2.75 0 0 0 1.94 1.94c1.74.56 7.86.56 7.86.56s6.12 0 7.86-.56a2.75 2.75 0 0 0 1.94-1.94A28.8 28.8 0 0 0 22.5 12a28.8 28.8 0 0 0-.7-3.999zM9.75 15.02V8.98l5.25 3.02-5.25 3.02z"/></svg>YouTube</a></p>
+</footer>
+
+</body>
+</html>
